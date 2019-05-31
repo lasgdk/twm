@@ -117,7 +117,7 @@ AddToList(name_list **list_head, char *name, char *ptr)
  *  \param class  a pointer to the class to look for
  */
 char *
-LookInList(name_list *list_head, char *name, XClassHint *class)
+LookInList(name_list *list_head, const char *name, XClassHint *class)
 {
     name_list *nptr;
 
@@ -142,7 +142,7 @@ LookInList(name_list *list_head, char *name, XClassHint *class)
 }
 
 char *
-LookInNameList(name_list *list_head, char *name)
+LookInNameList(name_list *list_head, const char *name)
 {
     return (LookInList(list_head, name, NULL));
 }
@@ -158,7 +158,7 @@ LookInNameList(name_list *list_head, char *name)
  *  \param      class a pointer to the class to look for
  *	\param[out] ptr   fill in the list value if the name was found
  */
-int GetColorFromList(name_list *list_head, char *name, XClassHint *class,
+int GetColorFromList(name_list *list_head, const char *name, XClassHint *class,
                      Pixel *ptr)
 {
     int save;

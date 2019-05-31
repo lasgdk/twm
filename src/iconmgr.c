@@ -61,7 +61,7 @@ CreateIconManagers(void)
     char str[100];
     char str1[100];
     Pixel background;
-    char *icon_name;
+    const char *icon_name;
 
     if (Scr->NoIconManagers)
 	return;

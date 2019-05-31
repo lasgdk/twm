@@ -62,9 +62,9 @@ typedef struct IconMgr
     TwmWindow *twm_win;			/* back pointer to the new parent */
     struct ScreenInfo *scr;		/* the screen this thing is on */
     Window w;				/* this icon manager window */
-    char *geometry;			/* geometry string */
-    char *name;
-    char *icon_name;
+    const char *geometry;		/* geometry string */
+    const char *name;
+    const char *icon_name;
     int x, y, width, height;
     int columns, cur_rows, cur_columns;
     int count;
