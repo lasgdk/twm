@@ -167,5 +167,6 @@ NewBitmapCursor(Cursor *cp, char *source, char *mask)
 	return;
     }
     *cp = XCreatePixmapCursor(dpy, spm, mpm, &Scr->PointerForeground,
-			      &Scr->PointerBackground, hotx,hoty);
+			      &Scr->PointerBackground,
+			      (unsigned)hotx, (unsigned)hoty);
 }

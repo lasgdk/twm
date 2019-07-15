@@ -170,7 +170,7 @@ int GetColorFromList(name_list *list_head, const char *name, XClassHint *class,
 	    save = Scr->FirstTime;
 	    Scr->FirstTime = TRUE;
 	    GetColor(Scr->Monochrome, ptr, nptr->ptr);
-	    Scr->FirstTime = save;
+	    Scr->FirstTime = (short)save;
 	    return (TRUE);
 	}
 
@@ -182,7 +182,7 @@ int GetColorFromList(name_list *list_head, const char *name, XClassHint *class,
 		save = Scr->FirstTime;
 		Scr->FirstTime = TRUE;
 		GetColor(Scr->Monochrome, ptr, nptr->ptr);
-		Scr->FirstTime = save;
+		Scr->FirstTime = (short)save;
 		return (TRUE);
 	    }
 
@@ -192,7 +192,7 @@ int GetColorFromList(name_list *list_head, const char *name, XClassHint *class,
 		save = Scr->FirstTime;
 		Scr->FirstTime = TRUE;
 		GetColor(Scr->Monochrome, ptr, nptr->ptr);
-		Scr->FirstTime = save;
+		Scr->FirstTime = (short)save;
 		return (TRUE);
 	    }
     }

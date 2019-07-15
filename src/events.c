@@ -617,13 +617,13 @@ HandleKeyPress(void)
 	    else
 	    {
 		int matched = FALSE;
-		len = strlen(key->win_name);
+		len = (int)strlen(key->win_name);
 
 		/* try and match the name first */
 		for (Tmp_win = Scr->TwmRoot.next; Tmp_win != NULL;
 		    Tmp_win = Tmp_win->next)
 		{
-		    if (!strncmp(key->win_name, Tmp_win->name, len))
+		    if (!strncmp(key->win_name, Tmp_win->name, (size_t)len))
 		    {
 			matched = TRUE;
 			ExecuteFunction(key->func, key->action, Tmp_win->frame,
@@ -637,7 +637,7 @@ HandleKeyPress(void)
 		for (Tmp_win = Scr->TwmRoot.next; Tmp_win != NULL;
 		    Tmp_win = Tmp_win->next)
 		{
-		    if (!strncmp(key->win_name, Tmp_win->class.res_name, len))
+		    if (!strncmp(key->win_name, Tmp_win->class.res_name, (size_t)len))
 		    {
 			matched = TRUE;
 			ExecuteFunction(key->func, key->action, Tmp_win->frame,
@@ -651,7 +651,7 @@ HandleKeyPress(void)
 		for (Tmp_win = Scr->TwmRoot.next; Tmp_win != NULL;
 		    Tmp_win = Tmp_win->next)
 		{
-		    if (!strncmp(key->win_name, Tmp_win->class.res_class, len))
+		    if (!strncmp(key->win_name, Tmp_win->class.res_class, (size_t)len))
 		    {
 			matched = TRUE;
 			ExecuteFunction(key->func, key->action, Tmp_win->frame,
@@ -780,7 +780,7 @@ HandlePropertyNotify(void)
 
 	Tmp_win->name_width = MyFont_TextWidth (&Scr->TitleBarFont,
 					  Tmp_win->name,
-					  strlen (Tmp_win->name));
+					  (int)strlen (Tmp_win->name));
 
 	SetupWindow (Tmp_win, Tmp_win->frame_x, Tmp_win->frame_y,
 		     Tmp_win->frame_width, Tmp_win->frame_height, -1);
@@ -895,13 +895,13 @@ HandlePropertyNotify(void)
 		return;
 	    }
 
-	    pm = XCreatePixmap (dpy, Scr->Root, Tmp_win->icon_width,
-				Tmp_win->icon_height, Scr->d_depth);
+	    pm = XCreatePixmap (dpy, Scr->Root, (unsigned)Tmp_win->icon_width,
+				(unsigned)Tmp_win->icon_height, (unsigned)Scr->d_depth);
 
 	    FB(Tmp_win->iconc.fore, Tmp_win->iconc.back);
 	    XCopyPlane(dpy, Tmp_win->wmhints->icon_pixmap, pm,
 		Scr->NormalGC,
-		0,0, Tmp_win->icon_width, Tmp_win->icon_height, 0, 0, 1 );
+		0,0, (unsigned)Tmp_win->icon_width, (unsigned)Tmp_win->icon_height, 0, 0, 1 );
 
 	    valuemask = CWBackPixmap;
 	    attributes.background_pixmap = pm;
@@ -964,7 +964,7 @@ RedoIconName(void)
 	return;
 
     Tmp_win->icon_w_width = MyFont_TextWidth(&Scr->IconFont,
-	Tmp_win->icon_name, strlen(Tmp_win->icon_name));
+	Tmp_win->icon_name, (int)strlen(Tmp_win->icon_name));
 
     Tmp_win->icon_w_width += 6;
     if (Tmp_win->icon_w_width < Tmp_win->icon_width)
@@ -988,8 +988,8 @@ RedoIconName(void)
     Tmp_win->icon_w_height = Tmp_win->icon_height + Scr->IconFont.height + 4;
     Tmp_win->icon_y = Tmp_win->icon_height + Scr->IconFont.height;
 
-    XResizeWindow(dpy, Tmp_win->icon_w, Tmp_win->icon_w_width,
-	Tmp_win->icon_w_height);
+    XResizeWindow(dpy, Tmp_win->icon_w, (unsigned)Tmp_win->icon_w_width,
+	(unsigned)Tmp_win->icon_w_height);
     if (Tmp_win->icon_bm_w)
     {
 	XMoveWindow(dpy, Tmp_win->icon_bm_w, x, y);
@@ -1063,7 +1063,7 @@ HandleExpose(void)
 	{
 	    MyFont_DrawString(dpy, Scr->InfoWindow, &Scr->DefaultFont,
 		Scr->NormalGC, 5, (i*height) + Scr->DefaultFont.y, Info[i],
-		strlen(Info[i]));
+		(int)strlen(Info[i]));
 	}
 	flush_expose (Event.xany.window);
     }
@@ -1076,7 +1076,7 @@ HandleExpose(void)
 
 	    MyFont_DrawString (dpy, Tmp_win->title_w, &Scr->TitleBarFont,
 		Scr->NormalGC, Scr->TBInfo.titlex, Scr->TitleBarFont.y,
-		Tmp_win->name, strlen(Tmp_win->name));
+		Tmp_win->name, (int)strlen(Tmp_win->name));
 	    flush_expose (Event.xany.window);
 	}
 	else if (Event.xany.window == Tmp_win->icon_w)
@@ -1086,7 +1086,7 @@ HandleExpose(void)
 
 	    MyFont_DrawString (dpy, Tmp_win->icon_w, &Scr->IconFont,
 		Scr->NormalGC, Tmp_win->icon_x, Tmp_win->icon_y,
-		Tmp_win->icon_name, strlen(Tmp_win->icon_name));
+		Tmp_win->icon_name, (int)strlen(Tmp_win->icon_name));
 	    flush_expose (Event.xany.window);
 	    return;
 	} else if (Tmp_win->titlebuttons) {
@@ -1116,7 +1116,7 @@ HandleExpose(void)
 		MyFont_DrawString (dpy, Event.xany.window,
 		    &Scr->IconManagerFont, Scr->NormalGC,
 		    iconmgr_textx, Scr->IconManagerFont.y+4,
-		    Tmp_win->icon_name, strlen(Tmp_win->icon_name));
+		    Tmp_win->icon_name, (int)strlen(Tmp_win->icon_name));
 		DrawIconManagerBorder(Tmp_win->list);
 		flush_expose (Event.xany.window);
 		return;
@@ -1126,7 +1126,7 @@ HandleExpose(void)
 		FB(Tmp_win->list->fore, Tmp_win->list->back);
 		XCopyPlane(dpy, Scr->siconifyPm, Tmp_win->list->icon,
 		    Scr->NormalGC,
-		    0,0, iconifybox_width, iconifybox_height, 0, 0, 1);
+		    0,0, (unsigned)iconifybox_width, (unsigned)iconifybox_height, 0, 0, 1);
 		flush_expose (Event.xany.window);
 		return;
 	    }
@@ -1336,7 +1336,7 @@ HandleMapRequest(void)
 		zoom_save = Scr->DoZoom;
 		Scr->DoZoom = FALSE;
 		Iconify(Tmp_win, 0, 0);
-		Scr->DoZoom = zoom_save;
+		Scr->DoZoom = (short)zoom_save;
 		break;
 	}
     }
@@ -1443,7 +1443,7 @@ HandleUnmapNotify(void)
 	if (reparented) {
 	    if (Tmp_win->old_bw) XSetWindowBorderWidth (dpy,
 							Event.xunmap.window,
-							Tmp_win->old_bw);
+							(unsigned)Tmp_win->old_bw);
 	    if (Tmp_win->wmhints && (Tmp_win->wmhints->flags & IconWindowHint))
 	      XUnmapWindow (dpy, Tmp_win->wmhints->icon_window);
 	} else {
@@ -1635,11 +1635,11 @@ HandleButtonRelease(void)
     mask = (Button1Mask|Button2Mask|Button3Mask|Button4Mask|Button5Mask);
     switch (Event.xbutton.button)
     {
-	case Button1: mask &= ~Button1Mask; break;
-	case Button2: mask &= ~Button2Mask; break;
-	case Button3: mask &= ~Button3Mask; break;
-	case Button4: mask &= ~Button4Mask; break;
-	case Button5: mask &= ~Button5Mask; break;
+	case Button1: mask &= (unsigned)(~Button1Mask); break;
+	case Button2: mask &= (unsigned)(~Button2Mask); break;
+	case Button3: mask &= (unsigned)(~Button3Mask); break;
+	case Button4: mask &= (unsigned)(~Button4Mask); break;
+	case Button5: mask &= (unsigned)(~Button5Mask); break;
     }
 
     if (RootFunction != 0 ||
@@ -1755,7 +1755,7 @@ HandleButtonPress(void)
 	return;
     }
     else
-	ButtonPressed = Event.xbutton.button;
+	ButtonPressed = (int)Event.xbutton.button;
 
     if (ResizeWindow != None ||
 	DragWindow != None  ||
@@ -1958,7 +1958,7 @@ typedef struct HENScanArgs {
 } HENScanArgs;
 
 static Bool
-HENQueueScanner(Display *dpy, XEvent *ev, char *args)
+HENQueueScanner(Display *dpy2, XEvent *ev, char *args)
 {
     if (ev->type == LeaveNotify) {
 	if (ev->xcrossing.window == ((HENScanArgs *) args)->w &&
@@ -2155,7 +2155,7 @@ typedef struct HLNScanArgs {
 } HLNScanArgs;
 
 static Bool
-HLNQueueScanner(Display *dpy, XEvent *ev, char *args)
+HLNQueueScanner(Display *dpy2, XEvent *ev, char *args)
 {
     if (ev->type == EnterNotify && ev->xcrossing.mode != NotifyGrab) {
 	((HLNScanArgs *) args)->enters = True;
@@ -2297,7 +2297,7 @@ HandleConfigureRequest(void)
 	xwc.width = cre->width;
 	xwc.height = cre->height;
 	xwc.border_width = cre->border_width;
-	XConfigureWindow(dpy, Event.xany.window, xwcm, &xwc);
+	XConfigureWindow(dpy, Event.xany.window, (unsigned)xwcm, &xwc);
 	return;
     }
 
@@ -2393,7 +2393,7 @@ HandleShapeNotify (void)
 	XShapeCombineMask (dpy, Tmp_win->frame, ShapeClip, 0, 0, None,
 			   ShapeSet);
     }
-    Tmp_win->wShaped = sev->shaped;
+    Tmp_win->wShaped = (short)sev->shaped;
     SetFrameShape (Tmp_win);
 }
 
@@ -2600,7 +2600,7 @@ InstallRootColormap(void)
 
 
 static Bool
-UninstallRootColormapQScanner(Display *dpy, XEvent *ev, char *args)
+UninstallRootColormapQScanner(Display *dpy2, XEvent *ev, char *args)
 {
     if (!*args) {
 	if (ev->type == EnterNotify) {

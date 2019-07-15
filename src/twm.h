@@ -212,8 +212,8 @@ typedef struct Colormaps
     char *scoreboard;		/* conflicts between installable colortables */
 } Colormaps;
 
-#define ColormapsScoreboardLength(cm) ((cm)->number_cwins * \
-				       ((cm)->number_cwins - 1) / 2)
+#define ColormapsScoreboardLength(cm) (size_t)((cm)->number_cwins * \
+					       ((cm)->number_cwins - 1) / 2)
 
 /* for each window that is on the display, one of these structures
  * is allocated and linked into a list
