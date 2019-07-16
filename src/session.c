@@ -720,7 +720,7 @@ unique_filename (
 
 
 static void
-SaveYourselfPhase2CB (SmcConn smcConn2, SmPointer clientData)
+SaveYourselfPhase2CB (SmcConn smcConn2, SmPointer clientData _X_UNUSED)
 {
     int scrnum;
     ScreenInfo *theScreen;
@@ -899,11 +899,11 @@ SaveYourselfPhase2CB (SmcConn smcConn2, SmPointer clientData)
 static void
 SaveYourselfCB (
     SmcConn smcConn2,
-    SmPointer clientData,
-    int saveType,
-    Bool shutdown,
-    int interactStyle,
-    Bool fast)
+    SmPointer clientData _X_UNUSED,
+    int saveType _X_UNUSED,
+    Bool shutdown _X_UNUSED,
+    int interactStyle _X_UNUSED,
+    Bool fast _X_UNUSED)
 {
     if (!SmcRequestSaveYourselfPhase2 (smcConn2, SaveYourselfPhase2CB, NULL))
     {
@@ -917,7 +917,7 @@ SaveYourselfCB (
 
 
 static void
-DieCB (SmcConn smcConn2, SmPointer clientData)
+DieCB (SmcConn smcConn2, SmPointer clientData _X_UNUSED)
 {
     SmcCloseConnection (smcConn2, 0, NULL);
     XtRemoveInput (iceInputId);
@@ -927,7 +927,7 @@ DieCB (SmcConn smcConn2, SmPointer clientData)
 
 
 static void
-SaveCompleteCB (SmcConn smcConnm, SmPointer clientData)
+SaveCompleteCB (SmcConn smcConnm _X_UNUSED, SmPointer clientData _X_UNUSED)
 {
     ;
 }
@@ -935,7 +935,7 @@ SaveCompleteCB (SmcConn smcConnm, SmPointer clientData)
 
 
 static void
-ShutdownCancelledCB (SmcConn smcConn2, SmPointer clientData)
+ShutdownCancelledCB (SmcConn smcConn2, SmPointer clientData _X_UNUSED)
 {
     if (!sent_save_done)
     {
@@ -947,7 +947,7 @@ ShutdownCancelledCB (SmcConn smcConn2, SmPointer clientData)
 
 
 static void
-ProcessIceMsgProc (XtPointer client_data, int *source, XtInputId *id)
+ProcessIceMsgProc (XtPointer client_data, int *source _X_UNUSED, XtInputId *id _X_UNUSED)
 {
     IceConn	ice_conn = (IceConn) client_data;
 

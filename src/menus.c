@@ -1577,7 +1577,7 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
 	 * in case of stupid or wicked fast servers
 	 */
 	if (ConstrainedMoveTime &&
-	    (eventp->xbutton.time - last_time) < ConstrainedMoveTime)
+	    (eventp->xbutton.time - last_time) < (Time)ConstrainedMoveTime)
 	{
 	    int width, height;
 
