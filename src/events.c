@@ -595,7 +595,7 @@ HandleKeyPress(void)
     for (key = Scr->FuncKeyRoot.next; key != NULL; key = key->next)
     {
  	if (key->keysym == ks &&
-	    key->mods == modifier &&
+	    (unsigned)key->mods == modifier &&
 	    (key->cont == Context || key->cont == C_NAME))
 	{
 	    /* weed out the functions that don't make sense to execute
@@ -1958,7 +1958,7 @@ typedef struct HENScanArgs {
 } HENScanArgs;
 
 static Bool
-HENQueueScanner(Display *dpy2, XEvent *ev, char *args)
+HENQueueScanner(Display *dpy2 _X_UNUSED, XEvent *ev, char *args)
 {
     if (ev->type == LeaveNotify) {
 	if (ev->xcrossing.window == ((HENScanArgs *) args)->w &&
@@ -2155,7 +2155,7 @@ typedef struct HLNScanArgs {
 } HLNScanArgs;
 
 static Bool
-HLNQueueScanner(Display *dpy2, XEvent *ev, char *args)
+HLNQueueScanner(Display *dpy2 _X_UNUSED, XEvent *ev, char *args)
 {
     if (ev->type == EnterNotify && ev->xcrossing.mode != NotifyGrab) {
 	((HLNScanArgs *) args)->enters = True;
@@ -2600,7 +2600,7 @@ InstallRootColormap(void)
 
 
 static Bool
-UninstallRootColormapQScanner(Display *dpy2, XEvent *ev, char *args)
+UninstallRootColormapQScanner(Display *dpy2 _X_UNUSED, XEvent *ev, char *args)
 {
     if (!*args) {
 	if (ev->type == EnterNotify) {

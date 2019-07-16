@@ -127,7 +127,7 @@ NewFontCursor (Cursor *cp, const char *str)
 {
     int i;
 
-    for (i = 0; i < sizeof(cursor_names)/sizeof(struct _CursorName); i++)
+    for (i = 0; (size_t)i < sizeof(cursor_names)/sizeof(struct _CursorName); i++)
     {
 	if (strcmp(str, cursor_names[i].name) == 0)
 	{

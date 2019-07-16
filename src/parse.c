@@ -276,7 +276,7 @@ static int twmStringListInput(void)
  */
 void twmUnput (int c)
 {
-    if (overflowlen < sizeof overflowbuff) {
+    if ((size_t)overflowlen < sizeof overflowbuff) {
 	overflowbuff[overflowlen++] = (unsigned char) c;
     } else {
 	twmrc_error_prefix ();
@@ -959,7 +959,7 @@ put_pixel_on_root(Pixel pixel)
                          &retFormat, &nPixels, &retAfter,
                          &retProp) == Success) {
       pixelProp = (Pixel *) retProp;
-      for (i = 0; i < nPixels; i++)
+      for (i = 0; (unsigned long)i < nPixels; i++)
           if (pixel == pixelProp[i])
               addPixel = 0;
   }
