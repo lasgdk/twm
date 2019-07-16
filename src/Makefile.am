@@ -77,8 +77,8 @@ deftwmrc.c:  system.twmrc
 	echo ' * twm bindings file system.twmrc by the twm Makefile.' >>$@ ;	\
 	echo ' */' >>$@ ;							\
 	echo '' >>$@ ;								\
-	echo 'unsigned char *defTwmrc[] = {' >>$@ ;				\
+	echo 'const unsigned char *defTwmrc[] = {' >>$@ ;				\
 	$(SED) -f ${srcdir}/deftwmrc.sed < ${srcdir}/system.twmrc >>$@ ;	\
-	echo '    (unsigned char *) 0 };' >>$@
+	echo '    (const unsigned char *) 0 };' >>$@
 
 EXTRA_DIST = deftwmrc.sed siconify.bm
