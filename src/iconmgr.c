@@ -429,11 +429,11 @@ WList *AddIconManager(TwmWindow *tmp_win)
     PackIconManager(ip);
     XMapWindow(dpy, tmp->w);
 
-    XSaveContext(dpy, tmp->w, IconManagerContext, (caddr_t) tmp);
-    XSaveContext(dpy, tmp->w, TwmContext, (caddr_t) tmp_win);
-    XSaveContext(dpy, tmp->w, ScreenContext, (caddr_t) Scr);
-    XSaveContext(dpy, tmp->icon, TwmContext, (caddr_t) tmp_win);
-    XSaveContext(dpy, tmp->icon, ScreenContext, (caddr_t) Scr);
+    XSaveContext(dpy, tmp->w, IconManagerContext, (XPointer) tmp);
+    XSaveContext(dpy, tmp->w, TwmContext, (XPointer) tmp_win);
+    XSaveContext(dpy, tmp->w, ScreenContext, (XPointer) Scr);
+    XSaveContext(dpy, tmp->icon, TwmContext, (XPointer) tmp_win);
+    XSaveContext(dpy, tmp->icon, ScreenContext, (XPointer) Scr);
     tmp_win->list = tmp;
 
     if (!ip->twm_win->icon)

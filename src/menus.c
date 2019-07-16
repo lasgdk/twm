@@ -849,8 +849,8 @@ MakeMenu(MenuRoot *mr)
 			       valuemask, &attributes);
 
 
-	XSaveContext(dpy, mr->w, MenuContext, (caddr_t)mr);
-	XSaveContext(dpy, mr->w, ScreenContext, (caddr_t)Scr);
+	XSaveContext(dpy, mr->w, MenuContext, (XPointer)mr);
+	XSaveContext(dpy, mr->w, ScreenContext, (XPointer)Scr);
 
 	mr->mapped = UNMAPPED;
     }
