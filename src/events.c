@@ -73,6 +73,9 @@ in this Software without prior written authorization from The Open Group.
 #include "icons.h"
 #include "version.h"
 
+#ifdef HAVE_XRANDR
+#include <X11/extensions/Xrandr.h>
+#endif
 
 #define MAX_X_EVENT 256
 event_proc EventHandler[MAX_X_EVENT]; /* event handler jump table */
@@ -170,6 +173,18 @@ InitEvents(void)
     EventHandler[VisibilityNotify] = HandleVisibilityNotify;
     if (HasShape)
 	EventHandler[ShapeEventBase+ShapeNotify] = HandleShapeNotify;
+#ifdef HAVE_XRANDR
+    if (HasXrandr)
+    {
+	int scrnum;
+
+	EventHandler[XrandrEventBase+RRScreenChangeNotify] = HandleScreenChangeNotify;
+	for (scrnum = 0; scrnum < NumScreens; scrnum++)
+	{
+	    XRRSelectInput(dpy,ScreenList[scrnum]->Root,RRScreenChangeNotifyMask);
+	}
+    }
+#endif
 }
 
 
@@ -2396,6 +2411,31 @@ HandleShapeNotify (void)
     Tmp_win->wShaped = (short)sev->shaped;
     SetFrameShape (Tmp_win);
 }
+
+
+
+#ifdef HAVE_XRANDR
+/**
+ * xrandr screen configuration change-notification handler
+ */
+void
+HandleScreenChangeNotify (void)
+{
+    XRRScreenChangeNotifyEvent *xev = (XRRScreenChangeNotifyEvent *) &Event;
+    int scrnum;
+
+    for (scrnum = 0; scrnum < NumScreens; scrnum++)
+    {
+	if ( ScreenList[scrnum]->Root == xev->root )
+	{
+	    ScreenList[scrnum]->MyDisplayWidth = xev->width;
+	    ScreenList[scrnum]->MyDisplayHeight = xev->height;
+	}
+    }
+
+    XRRUpdateConfiguration(&Event);
+}
+#endif
 
 
 

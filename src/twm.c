@@ -82,9 +82,14 @@ in this Software without prior written authorization from The Open Group.
 #include <X11/Xmu/Error.h>
 #include <X11/extensions/sync.h>
 #include <X11/Xlocale.h>
+
 #ifdef XPRINT
 #include <X11/extensions/Print.h>
 #endif /* XPRINT */
+
+#ifdef HAVE_XRANDR
+#include <X11/extensions/Xrandr.h>
+#endif
 
 static void InitVariables ( void );
 
@@ -98,6 +103,12 @@ int MultiScreen = TRUE;		/* try for more than one screen? */
 int NoPrintscreens = False;     /* ignore special handling of print screens? */
 int NumScreens;			/* number of screens in ScreenList */
 int HasShape;			/* server supports shape extension? */
+
+#ifdef HAVE_XRANDR
+int HasXrandr;			/* server supports Xrandr extension? */
+int XrandrEventBase, XrandrErrorBase;
+#endif
+
 int ShapeEventBase, ShapeErrorBase;
 int HasSync;			/* server supports SYNC extension? */
 int SyncEventBase, SyncErrorBase;
@@ -349,6 +360,9 @@ main(int argc, char *argv[])
 
     HasShape = XShapeQueryExtension (dpy, &ShapeEventBase, &ShapeErrorBase);
     HasSync = XSyncQueryExtension(dpy,  &SyncEventBase, &SyncErrorBase);
+#ifdef HAVE_XRANDR
+    HasXrandr = XRRQueryExtension(dpy, &XrandrEventBase, &XrandrErrorBase);
+#endif
     TwmContext = XUniqueContext();
     MenuContext = XUniqueContext();
     IconManagerContext = XUniqueContext();

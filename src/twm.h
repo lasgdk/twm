@@ -355,6 +355,10 @@ extern Window ResizeWindow;	/* the window we are resizing */
 extern int HasShape;		/* this server supports Shape extension */
 extern int HasSync;		/* this server supports SYNC extension */
 
+#ifdef HAVE_XRANDR
+extern int HasXrandr;		/* this server supports Xrandr extension */
+#endif
+
 extern int PreviousScreen;
 
 extern Cursor UpperLeftCursor;
@@ -409,6 +413,11 @@ extern Bool use_fontset;
 
 extern int ShapeEventBase;
 extern int ShapeErrorBase;
+
+#ifdef HAVE_XRANDR
+extern int XrandrEventBase;
+extern int XrandrErrorBase;
+#endif
 
 #define _XA_MIT_PRIORITY_COLORS		TwmAtoms[0]
 #define _XA_WM_CHANGE_STATE		TwmAtoms[1]
