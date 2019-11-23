@@ -611,6 +611,7 @@ action		: FKEYWORD	{ $$ = $1; }
 						 Action);
 					$$ = F_NOP;
 				    }
+				    break;
 				  case F_WARPTOSCREEN:
 				    if (!CheckWarpScreenArg (Action)) {
 					twmrc_error_prefix();
@@ -708,6 +709,7 @@ RemoveDQuote(char *str)
 		    goto hex;
 		else
 		    --i;
+		/* FALLTHRU */
 	    case '1': case '2': case '3':
 	    case '4': case '5': case '6': case '7':
 		n = 0;
