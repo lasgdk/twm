@@ -366,7 +366,9 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
 
         bm = None;
         if (icon_name != NULL) {
-            if ((bm = (Pixmap) LookInNameList(Scr->Icons, icon_name)) == None) {
+            if ((bm =
+                 (Pixmap) (void *) LookInNameList(Scr->Icons,
+                                                  icon_name)) == None) {
                 if ((bm = GetBitmap(icon_name)) != None)
                     AddToList(&Scr->Icons, icon_name, (char *) bm);
             }
@@ -428,7 +430,9 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
 
         bm = None;
         if (icon_name != NULL) {
-            if ((bm = (Pixmap) LookInNameList(Scr->Icons, icon_name)) == None) {
+            if ((bm =
+                 (Pixmap) (void *) LookInNameList(Scr->Icons,
+                                                  icon_name)) == None) {
                 if ((bm = GetBitmap(icon_name)) != None)
                     AddToList(&Scr->Icons, icon_name, (char *) bm);
             }
