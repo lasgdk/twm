@@ -36,35 +36,35 @@ AM_CFLAGS = $(TWM_CFLAGS) $(XRANDR_CFLAGS)
 twm_LDADD = $(TWM_LIBS)   $(XRANDR_LIBS)
 
 twm_SOURCES =		\
-        add_window.c	\
-        add_window.h	\
-        cursor.c	\
+	add_window.c	\
+	add_window.h	\
+	cursor.c	\
 	deftwmrc.c	\
-        events.c	\
-        events.h	\
-        gc.c		\
-        gc.h		\
-        iconmgr.c	\
-        iconmgr.h	\
-        icons.c		\
-        icons.h		\
-        list.c		\
-        list.h		\
-        menus.c		\
-        menus.h		\
-        parse.c		\
-        parse.h		\
-        resize.c	\
-        resize.h	\
-        screen.h	\
-        session.c	\
-        session.h	\
-        twm.c		\
-        twm.h		\
-        util.c		\
-        util.h		\
-        version.c	\
-        version.h	\
+	events.c	\
+	events.h	\
+	gc.c		\
+	gc.h		\
+	iconmgr.c	\
+	iconmgr.h	\
+	icons.c		\
+	icons.h		\
+	list.c		\
+	list.h		\
+	menus.c		\
+	menus.h		\
+	parse.c		\
+	parse.h		\
+	resize.c	\
+	resize.h	\
+	screen.h	\
+	session.c	\
+	session.h	\
+	twm.c		\
+	twm.h		\
+	util.c		\
+	util.h		\
+	version.c	\
+	version.h	\
 	gram.y		\
 	lex.l
 
