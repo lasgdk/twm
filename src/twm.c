@@ -75,6 +75,7 @@ in this Software without prior written authorization from The Open Group.
 #include "screen.h"
 #include "parse.h"
 #include "session.h"
+#include "version.h"
 #include <X11/Xproto.h>
 #include <X11/Xatom.h>
 #include <X11/SM/SMlib.h>
@@ -181,8 +182,7 @@ static char *atom_names[11] = {
 #ifdef XPRINT
 /* |hasExtension()| and |IsPrintScreen()| have been stolen from
  * xc/programs/xdpyinfo/xdpyinfo.c */
-static
-    Bool
+static Bool
 hasExtension(Display *dpy, char *extname)
 {
     int num_extensions, i;
@@ -195,8 +195,7 @@ hasExtension(Display *dpy, char *extname)
     return i != num_extensions;
 }
 
-static
-    Bool
+static Bool
 IsPrintScreen(Screen *s)
 {
     Display *dpy = XDisplayOfScreen(s);
@@ -218,6 +217,31 @@ IsPrintScreen(Screen *s)
     return False;
 }
 #endif                          /* XPRINT */
+
+static void
+usage(void)
+{
+    fprintf(stderr, "usage:  %s [-display dpy] [-f file] [-s] [-q] [-v] [-V]"
+#ifdef XPRINT
+            " [-noprint]"
+#endif                          /* XPRINT */
+            " [-clientId id] [-restore file]\n", ProgramName);
+    exit(EXIT_FAILURE);
+}
+
+static Bool
+brief_opt(const char *param, const char *option)
+{
+    size_t have = strlen(++param);
+    size_t want = strlen(option);
+    Bool result = False;
+
+    if (have <= want) {
+        if (!strncmp(param, option, have))
+            result = True;
+    }
+    return result;
+}
 
 /***********************************************************************
  *
@@ -249,57 +273,62 @@ main(int argc, char *argv[])
     for (i = 1; i < argc; i++) {
         if (argv[i][0] == '-') {
             switch (argv[i][1]) {
+            case 'V':
+                printf("%s %s\n", ProgramName, Version);
+                exit(EXIT_SUCCESS);
             case 'd':          /* -display dpy */
-                if (strcmp(&argv[i][1], "display"))
-                    goto usage;
+                if (!brief_opt(argv[i], "display"))
+                    usage();
                 if (++i >= argc)
-                    goto usage;
+                    usage();
                 display_name = argv[i];
                 continue;
             case 's':          /* -single */
+                if (!brief_opt(argv[i], "single"))
+                    usage();
                 MultiScreen = FALSE;
                 continue;
 #ifdef XPRINT
             case 'n':          /* -noprint */
-                if (strcmp(&argv[i][1], "noprint"))
-                    goto usage;
+                if (!brief_opt(argv[i], "noprint"))
+                    usage();
                 NoPrintscreens = True;
                 continue;
 #endif                          /* XPRINT */
             case 'f':          /* -file twmrcfilename */
+                if (!brief_opt(argv[i], "file"))
+                    usage();
                 if (++i >= argc)
-                    goto usage;
+                    usage();
                 InitFile = argv[i];
                 continue;
             case 'v':          /* -verbose */
+                if (!brief_opt(argv[i], "verbose"))
+                    usage();
                 PrintErrorMessages = True;
                 continue;
             case 'c':          /* -clientId */
-                if (strcmp(&argv[i][1], "clientId"))
-                    goto usage;
+                if (!brief_opt(argv[i], "clientId"))
+                    usage();
                 if (++i >= argc)
-                    goto usage;
+                    usage();
                 client_id = argv[i];
                 continue;
             case 'r':          /* -restore */
-                if (strcmp(&argv[i][1], "restore"))
-                    goto usage;
+                if (!brief_opt(argv[i], "restore"))
+                    usage();
                 if (++i >= argc)
-                    goto usage;
+                    usage();
                 restore_filename = argv[i];
                 continue;
             case 'q':          /* -quiet */
+                if (!brief_opt(argv[i], "quiet"))
+                    usage();
                 PrintErrorMessages = False;
                 continue;
             }
         }
- usage:
-        fprintf(stderr, "usage:  %s [-display dpy] [-f file] [-s] [-q] [-v]"
-#ifdef XPRINT
-                " [-noprint]"
-#endif                          /* XPRINT */
-                " [-clientId id] [-restore file]\n", ProgramName);
-        exit(1);
+        usage();
     }
 
     loc = setlocale(LC_ALL, "");
@@ -352,14 +381,14 @@ main(int argc, char *argv[])
                               NULL, 0, &zero, NULL))) {
         fprintf(stderr, "%s:  unable to open display \"%s\"\n",
                 ProgramName, XDisplayName(display_name));
-        exit(1);
+        exit(EXIT_FAILURE);
     }
 
     if (fcntl(ConnectionNumber(dpy), F_SETFD, 1) == -1) {
         fprintf(stderr,
                 "%s:  unable to mark display connection as close-on-exec\n",
                 ProgramName);
-        exit(1);
+        exit(EXIT_FAILURE);
     }
 
     if (restore_filename)
@@ -399,7 +428,7 @@ main(int argc, char *argv[])
         fprintf(stderr,
                 "%s: Unable to allocate memory for screen list, exiting.\n",
                 ProgramName);
-        exit(1);
+        exit(EXIT_FAILURE);
     }
     numManaged = 0;
     PreviousScreen = DefaultScreen(dpy);
@@ -680,7 +709,7 @@ main(int argc, char *argv[])
         if (MultiScreen && NumScreens > 0)
             fprintf(stderr, "%s:  unable to find any unmanaged %sscreens.\n",
                     ProgramName, NoPrintscreens ? "" : "video ");
-        exit(1);
+        exit(EXIT_FAILURE);
     }
 
     (void) ConnectToSessionManager(client_id);
@@ -689,7 +718,7 @@ main(int argc, char *argv[])
     HandlingEvents = TRUE;
     InitEvents();
     HandleEvents();
-    exit(0);
+    exit(EXIT_SUCCESS);
 }
 
 /**
@@ -945,7 +974,7 @@ Done(XtPointer client_data _X_UNUSED, XtSignalId *si2 _X_UNUSED)
         Reborder(CurrentTime);
         XCloseDisplay(dpy);
     }
-    exit(0);
+    exit(EXIT_SUCCESS);
 }
 
 /*
