@@ -1,0 +1,4 @@
+#git=https://gitlab.freedesktop.org/xorg/app/twm
+version=3
+opts="pgpsigurlmangle=s/$/.sig/" \
+https://xorg.freedesktop.org/releases/individual/app/ twm-(.*)\.tar\.gz
