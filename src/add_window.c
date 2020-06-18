@@ -147,11 +147,9 @@ TwmWindow *
 AddWindow(Window w, int iconm, IconMgr *iconp)
 {
     TwmWindow *tmp_win;         /* new twm window structure */
-    int stat;
     XEvent event;
     unsigned long valuemask;    /* mask for create windows */
     XSetWindowAttributes attributes;    /* attributes for create windows */
-    int width, height;          /* tmp variable */
     int ask_user;               /* don't know where to put the window */
     int gravx, gravy;           /* gravity signs for positioning */
     int namelen;
@@ -289,11 +287,13 @@ AddWindow(Window w, int iconm, IconMgr *iconp)
                                                   &tmp_win->class);
     if (tmp_win->auto_raise)
         Scr->NumAutoRaises++;
-    tmp_win->iconify_by_unmapping = Scr->IconifyByUnmapping;
     if (Scr->IconifyByUnmapping) {
         tmp_win->iconify_by_unmapping = iconm ? FALSE :
             !short_lookup LookInList(Scr->DontIconify, tmp_win->full_name,
                                      &tmp_win->class);
+    }
+    else {
+        tmp_win->iconify_by_unmapping = Scr->IconifyByUnmapping;
     }
     tmp_win->iconify_by_unmapping |=
         short_lookup LookInList(Scr->IconifyByUn, tmp_win->full_name,
@@ -427,11 +427,14 @@ AddWindow(Window w, int iconm, IconMgr *iconp)
             if (!(tmp_win->wmhints && tmp_win->wmhints->flags & StateHint &&
                   tmp_win->wmhints->initial_state == IconicState)) {
                 Bool firsttime = True;
+                int height, width;
 
                 /* better wait until all the mouse buttons have been
                  * released.
                  */
                 while (TRUE) {
+                    int stat;
+
                     XUngrabServer(dpy);
                     XSync(dpy, 0);
                     XGrabServer(dpy);
