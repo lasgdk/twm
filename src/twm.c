@@ -69,7 +69,6 @@ in this Software without prior written authorization from The Open Group.
 #include "add_window.h"
 #include "gc.h"
 #include "parse.h"
-#include "version.h"
 #include "menus.h"
 #include "events.h"
 #include "util.h"
@@ -77,7 +76,6 @@ in this Software without prior written authorization from The Open Group.
 #include "screen.h"
 #include "parse.h"
 #include "session.h"
-#include "version.h"
 
 #include <X11/Xproto.h>
 #include <X11/Xatom.h>
@@ -277,7 +275,7 @@ main(int argc, char *argv[])
         if (argv[i][0] == '-') {
             switch (argv[i][1]) {
             case 'V':
-                printf("%s %s\n", ProgramName, Version);
+                printf("%s %s\n", APP_NAME, APP_VERSION);
                 exit(EXIT_SUCCESS);
             case 'd':          /* -display dpy */
                 if (!brief_opt(argv[i], "display"))
