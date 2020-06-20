@@ -259,11 +259,9 @@ ExpandFilename(const char *name)
 
     newname = malloc((size_t) HomeLen + strlen(name) + 2);
     if (!newname) {
-        fprintf(stderr,
-                "%s:  unable to allocate %lu bytes to expand filename %s/%s\n",
-                ProgramName,
-                (unsigned long) HomeLen + (unsigned long) strlen(name) + 2,
-                Home, &name[1]);
+        twmWarning("unable to allocate %lu bytes to expand filename %s/%s",
+                   (unsigned long) HomeLen + (unsigned long) strlen(name) + 2,
+                   Home, &name[1]);
     }
     else {
         (void) sprintf(newname, "%s/%s", Home, &name[1]);
@@ -331,8 +329,7 @@ FindBitmap(const char *name, unsigned *widthp, unsigned *heightp)
             if (XmuCompareISOLatin1(pmtab[i].name, name) == 0)
                 return (*pmtab[i].proc) (widthp, heightp);
         }
-        fprintf(stderr, "%s:  no such built-in bitmap \"%s\"\n",
-                ProgramName, name);
+        twmWarning("no such built-in bitmap \"%s\"", name);
         return None;
     }
 
@@ -357,9 +354,8 @@ FindBitmap(const char *name, unsigned *widthp, unsigned *heightp)
          */
         bigname = malloc(strlen(name) + strlen(Scr->IconDirectory) + 2);
         if (!bigname) {
-            fprintf(stderr,
-                    "%s:  unable to allocate memory for \"%s/%s\"\n",
-                    ProgramName, Scr->IconDirectory, name);
+            twmWarning("unable to allocate memory for \"%s/%s\"",
+                       Scr->IconDirectory, name);
             return None;
         }
         (void) sprintf(bigname, "%s/%s", Scr->IconDirectory, name);
@@ -370,8 +366,7 @@ FindBitmap(const char *name, unsigned *widthp, unsigned *heightp)
     }
     free(bigname);
     if (pm == None) {
-        fprintf(stderr, "%s:  unable to find bitmap \"%s\"\n",
-                ProgramName, name);
+        twmWarning("unable to find bitmap \"%s\"", name);
     }
 
     return pm;
@@ -398,8 +393,8 @@ InsertRGBColormap(Atom a, XStandardColormap *maps, int nmaps, Bool replace)
     if (!sc) {                  /* no existing, allocate new */
         sc = malloc(sizeof(StdCmap));
         if (!sc) {
-            fprintf(stderr, "%s:  unable to allocate %lu bytes for StdCmap\n",
-                    ProgramName, (unsigned long) sizeof(StdCmap));
+            twmWarning("unable to allocate %lu bytes for StdCmap",
+                       (unsigned long) sizeof(StdCmap));
             return;
         }
         replace = False;
@@ -501,8 +496,7 @@ GetColor(int kind, Pixel *what, const char *name)
         if (name[0] != '#')
             stat = XParseColor(dpy, cmap, name, &color);
         if (!stat) {
-            fprintf(stderr, "%s:  invalid color name \"%s\"\n",
-                    ProgramName, name);
+            twmWarning("invalid color name \"%s\"", name);
             return;
         }
 
@@ -545,8 +539,7 @@ GetColor(int kind, Pixel *what, const char *name)
                             stdcmap->blue_mult));
         }
         else {
-            fprintf(stderr, "%s:  unable to allocate color \"%s\"\n",
-                    ProgramName, name);
+            twmWarning("unable to allocate color \"%s\"", name);
             return;
         }
     }
@@ -569,7 +562,7 @@ GetColorValue(int kind, XColor *what, const char *name)
         return;
 
     if (!XLookupColor(dpy, cmap, name, what, &junkcolor)) {
-        fprintf(stderr, "%s:  invalid color name \"%s\"\n", ProgramName, name);
+        twmWarning("invalid color name \"%s\"", name);
     }
     else {
         what->pixel = AllPlanes;
@@ -602,9 +595,13 @@ FindFontSet(MyFont *font, const char *fontname)
                                             &def_string_return)) == NULL) {
             return False;
         }
-        for (i = 0; i < missing_charset_count_return; i++) {
-            printf("%s: warning: font for charset %s is lacking.\n",
-                   ProgramName, missing_charset_list_return[i]);
+        if (missing_charset_count_return) {
+            twmVerbose("%d fonts are missing from fontset",
+                       missing_charset_count_return);
+            for (i = 0; i < missing_charset_count_return; i++) {
+                twmVerbose("font for charset %s is lacking.",
+                           missing_charset_list_return[i]);
+            }
         }
 
         font_extents = XExtentsOfFontSet(font->fontset);
@@ -620,6 +617,9 @@ FindFontSet(MyFont *font, const char *fontname)
         font->y = ascent;
         font->ascent = ascent;
         font->descent = descent;
+        twmMessage("created fontset with %d fonts (%d missing) for \"%s\"",
+                   fnum, missing_charset_count_return,
+                   fontname ? fontname : "NULL");
         return True;
     }
 
@@ -661,9 +661,8 @@ GetFont(MyFont *font)
             deffontname = Scr->DefaultFont.name;
         }
         if (!FindFontSet(font, deffontname)) {
-            fprintf(stderr, "%s:  unable to open %s \"%s\" or \"%s\"\n",
-                    ProgramName, what, font->name, deffontname);
-            exit(1);
+            twmError("unable to open %s \"%s\" or \"%s\"",
+                     what, font->name, deffontname);
         }
     }
 }
@@ -780,11 +779,11 @@ SetFocus(TwmWindow *tmp_win, Time time)
 
 #ifdef TRACE
     if (tmp_win) {
-        printf("Focusing on window \"%s\"\n", tmp_win->full_name);
+        twmMessage("Focusing on window \"%s\"", tmp_win->full_name);
     }
     else {
-        printf("Unfocusing; Scr->Focus was \"%s\"\n",
-               Scr->Focus ? Scr->Focus->full_name : "(nil)");
+        twmMessage("Unfocusing; Scr->Focus was \"%s\"",
+                   Scr->Focus ? Scr->Focus->full_name : "(nil)");
     }
 #endif
 

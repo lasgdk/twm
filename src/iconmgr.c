@@ -249,9 +249,8 @@ MoveIconManager(int dir)
     }
 
     if (!got_it) {
-        fprintf(stderr,
-                "%s:  unable to find window (%d, %d) in icon manager\n",
-                ProgramName, new_row, new_col);
+        twmWarning("unable to find window (%d, %d) in icon manager",
+                   new_row, new_col);
         return;
     }
 
@@ -461,8 +460,8 @@ InsertInIconManager(IconMgr *ip, WList *tmp, TwmWindow *tmp_win)
 {
     WList *tmp1;
     int added;
-    int (*compar)(const char *, const char *)
-        =(Scr->CaseSensitive ? strcmp : XmuCompareISOLatin1);
+    int (*compar) (const char *, const char *)
+        = (Scr->CaseSensitive ? strcmp : XmuCompareISOLatin1);
 
     added = FALSE;
     if (ip->first == NULL) {
@@ -594,8 +593,8 @@ SortIconManager(IconMgr *ip)
 {
     WList *tmp1, *tmp2;
     int done;
-    int (*compar)(const char *, const char *)
-        =(Scr->CaseSensitive ? strcmp : XmuCompareISOLatin1);
+    int (*compar) (const char *, const char *)
+        = (Scr->CaseSensitive ? strcmp : XmuCompareISOLatin1);
 
     if (ip == NULL)
         ip = Active->iconmgr;
