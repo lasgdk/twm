@@ -418,16 +418,16 @@ extern Bool RestartPreviousState;
 extern Bool
 GetWMState(Window w, int *statep, Window *iwp);
 
-extern void
-twmrc_error_prefix(void);
-
 extern int
 yyparse(void);
 extern int
 yylex(void);
 
+extern void parseWarning(const char *, ...) GCC_PRINTFLIKE(1,2);
+
 extern Atom TwmAtoms[];
 
+extern int message_level;
 extern Bool use_fontset;
 
 extern int ShapeEventBase;

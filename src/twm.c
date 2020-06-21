@@ -117,7 +117,7 @@ ScreenInfo **ScreenList;        /* structures for each screen */
 ScreenInfo *Scr = NULL;         /* the cur and prev screens */
 int PreviousScreen;             /* last screen that we were on */
 int FirstScreen;                /* TRUE ==> first screen of display */
-static int verbose = 1;         /* controls error messages */
+int message_level = 1;          /* controls error messages */
 static int RedirectError;       /* TRUE ==> another window manager running */
 static int TwmErrorHandler(Display *dpy, XErrorEvent *event);   /* for settting RedirectError */
 static int CatchRedirectError(Display *dpy, XErrorEvent *event);        /* for everything else */
@@ -306,7 +306,7 @@ main(int argc, char *argv[])
             case 'v':          /* -verbose */
                 if (!brief_opt(argv[i], "verbose"))
                     usage();
-                verbose++;
+                message_level++;
                 continue;
             case 'c':          /* -clientId */
                 if (!brief_opt(argv[i], "clientId"))
@@ -325,7 +325,7 @@ main(int argc, char *argv[])
             case 'q':          /* -quiet */
                 if (!brief_opt(argv[i], "quiet"))
                     usage();
-                --verbose;
+                --message_level;
                 continue;
             }
         }
@@ -987,7 +987,7 @@ TwmErrorHandler(Display *dpy2, XErrorEvent *event)
     LastErrorEvent = *event;
     ErrorOccurred = True;
 
-    if ((verbose > 1) &&        /* don't be too obnoxious */
+    if ((message_level > 1) &&  /* don't be too obnoxious */
         event->error_code != BadWindow &&       /* watch for dead puppies */
         (event->request_code != X_GetGeometry &&        /* of all styles */
          event->error_code != BadDrawable))
@@ -1020,7 +1020,7 @@ twmError(const char *format, ...)
 void
 twmWarning(const char *format, ...)
 {
-    if (verbose > 0) {
+    if (message_level > 0) {
         va_list ap;
 
         va_start(ap, format);
@@ -1034,7 +1034,7 @@ twmWarning(const char *format, ...)
 void
 twmVerbose(const char *format, ...)
 {
-    if (verbose > 1) {
+    if (message_level > 1) {
         va_list ap;
 
         va_start(ap, format);
