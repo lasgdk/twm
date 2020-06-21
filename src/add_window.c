@@ -51,7 +51,7 @@ in this Software without prior written authorization from The Open Group.
 
 /**********************************************************************
  *
- * Add a new window, put the titlbar and other stuff around
+ * Add a new window, put the titlebar and other stuff around
  * the window
  *
  * 31-Mar-88 Tom LaStrange        Initial Version.
