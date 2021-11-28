@@ -1123,7 +1123,7 @@ SetFrameShape(TwmWindow *tmp)
  *
  * Dimensions and Positions:
  *
- *     frame orgin                 (0, 0)
+ *     frame origin                (0, 0)
  *     frame upper left border     (-tmp->frame_bw, -tmp->frame_bw)
  *     frame size w/o border       tmp->frame_width , tmp->frame_height
  *     frame/title border width    tmp->frame_bw

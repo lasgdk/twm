@@ -1241,7 +1241,7 @@ This should only be used as a last
 resort for shutting down runaway clients.
 See also \fBf.delete\fP.
 .IP "\fBf.downiconmgr\fI" 8
-This function warps the pointer to the next row in the current icon manger,
+This function warps the pointer to the next row in the current icon manager,
 wrapping to the beginning of the next column if necessary.
 .IP "\fBf.exec\fP \fIstring\fP" 8
 This function passes the argument \fIstring\fP to /bin/sh for execution.

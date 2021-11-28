@@ -119,7 +119,7 @@ int PreviousScreen;             /* last screen that we were on */
 int FirstScreen;                /* TRUE ==> first screen of display */
 int message_level = 1;          /* controls error messages */
 static int RedirectError;       /* TRUE ==> another window manager running */
-static int TwmErrorHandler(Display *dpy, XErrorEvent *event);   /* for settting RedirectError */
+static int TwmErrorHandler(Display *dpy, XErrorEvent *event);   /* for setting RedirectError */
 static int CatchRedirectError(Display *dpy, XErrorEvent *event);        /* for everything else */
 static void sigHandler(int);
 char Info[INFO_LINES][INFO_SIZE];       /* info strings to print */
@@ -597,7 +597,7 @@ main(int argc, char *argv[])
 
         /* Parse it once for each screen. */
         ParseTwmrc(InitFile);
-        assign_var_savecolor(); /* storeing pixels for twmrc "entities" */
+        assign_var_savecolor(); /* storing pixels for twmrc "entities" */
         if (Scr->SqueezeTitle == -1)
             Scr->SqueezeTitle = FALSE;
         if (!Scr->HaveFonts)

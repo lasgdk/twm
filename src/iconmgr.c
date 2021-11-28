@@ -586,7 +586,7 @@ DrawIconManagerBorder(WList *tmp)
 /**
  * sort The Dude
  *
- *  \param ip a pointer to the icon manager struture
+ *  \param ip a pointer to the icon manager structure
  */
 void
 SortIconManager(IconMgr *ip)
@@ -622,7 +622,7 @@ SortIconManager(IconMgr *ip)
  * pack the icon manager windows following
  *              an addition or deletion
  *
- *  \param ip a pointer to the icon manager struture
+ *  \param ip a pointer to the icon manager structure
  */
 void
 PackIconManager(IconMgr *ip)

@@ -54,7 +54,7 @@ in this Software without prior written authorization from The Open Group.
  *
  * $Xorg: gram.y,v 1.4 2001/02/09 02:05:36 xorgcvs Exp $
  *
- * .twmrc command grammer
+ * .twmrc command grammar
  *
  * 07-Jan-86 Thomas E. LaStrange        File created
  * 11-Nov-90 Dave Sternlicht            Adding SaveColors
