@@ -478,10 +478,8 @@ GetColor(int kind, Pixel *what, const char *name)
     Status stat = 0;
     Colormap cmap = Scr->TwmRoot.cmaps.cwins[0]->colormap->c;
 
-#ifndef TOM
     if (!Scr->FirstTime)
         return;
-#endif
 
     if (Scr->Monochrome != kind)
         return;
@@ -553,10 +551,8 @@ GetColorValue(int kind, XColor *what, const char *name)
     XColor junkcolor;
     Colormap cmap = Scr->TwmRoot.cmaps.cwins[0]->colormap->c;
 
-#ifndef TOM
     if (!Scr->FirstTime)
         return;
-#endif
 
     if (Scr->Monochrome != kind)
         return;
