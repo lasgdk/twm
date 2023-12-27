@@ -58,8 +58,8 @@ from The Open Group.
  * 10-Oct-90 David M. Sternlicht        Storing saved colors on root
  ***********************************************************************/
 
-#ifndef _TWM_
-#define _TWM_
+#ifndef TWM_H
+#define TWM_H
 /* *INDENT-OFF* */
 
 #ifdef HAVE_CONFIG_H
@@ -451,4 +451,4 @@ extern int XrandrErrorBase;
 #define _XA_WM_WINDOW_ROLE              TwmAtoms[10]
 
 /* *INDENT-ON* */
-#endif                          /* _TWM_ */
+#endif /* TWM_H */

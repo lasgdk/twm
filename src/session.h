@@ -23,8 +23,8 @@
  * dealings in this Software without prior written authorization from the
  * XFree86 Project.
  */
-#ifndef _SESSION_H
-#define _SESSION_H
+#ifndef SESSION_H
+#define SESSION_H
 
 #include "twm.h"
 
@@ -41,4 +41,4 @@ extern void ReadWinConfigFile(char *filename);
 
 extern SmcConn smcConn;
 
-#endif
+#endif /* SESSION_H */

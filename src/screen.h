@@ -31,8 +31,8 @@ in this Software without prior written authorization from The Open Group.
  *
  ***********************************************************************/
 
-#ifndef _SCREEN_
-#define _SCREEN_
+#ifndef SCREEN_H
+#define SCREEN_H
 
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
@@ -263,4 +263,4 @@ extern int FirstScreen;
 /* may eventually want an option for having the PPosition be the initial
    location for the drag lines */
 
-#endif                          /* _SCREEN_ */
+#endif /* SCREEN_H */

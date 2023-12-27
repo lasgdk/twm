@@ -57,8 +57,8 @@ in this Software without prior written authorization from The Open Group.
  *
  **********************************************************************/
 
-#ifndef _PARSE_
-#define _PARSE_
+#ifndef PARSE_H
+#define PARSE_H
 
 #include "list.h"
 
@@ -149,4 +149,4 @@ extern int mods;
 #define D_EAST                  3
 #define D_WEST                  4
 
-#endif                          /* _PARSE_ */
+#endif /* PARSE_H */

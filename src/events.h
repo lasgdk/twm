@@ -57,8 +57,8 @@ in this Software without prior written authorization from The Open Group.
  *
  ***********************************************************************/
 
-#ifndef _EVENTS_
-#define _EVENTS_
+#ifndef EVENTS_H
+#define EVENTS_H
 
 #include "screen.h"
 #include "twm.h"
@@ -127,4 +127,4 @@ extern unsigned int mods_used;
 
 extern int MovedFromKeyPress;
 
-#endif                          /* _EVENTS_ */
+#endif /* EVENTS_H */

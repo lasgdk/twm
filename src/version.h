@@ -57,9 +57,9 @@ in this Software without prior written authorization from The Open Group.
  *
  **********************************************************************/
 
-#ifndef _VERSION_
-#define _VERSION_
+#ifndef VERSION_H
+#define VERSION_H
 
 extern const char *Version;
 
-#endif                          /* _VERSION_ */
+#endif /* VERSION_H */

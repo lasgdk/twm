@@ -57,4 +57,4 @@ extern void AddIconRegion(char *geom, int grav1, int grav2,
                           int stepx, int stepy);
 extern void CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y);
 
-#endif                          /* ICONS_H */
+#endif /* ICONS_H */
