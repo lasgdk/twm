@@ -92,8 +92,6 @@ from The Open Group.
 
 #define PIXEL_ALREADY_TYPEDEFED /* for Xmu/Drawing.h */
 
-typedef void (*SigProc) (int);  /* type of function returned by signal() */
-
 #define BW 2                    /* border width */
 #define BW2 4                   /* border width  * 2 */
 
