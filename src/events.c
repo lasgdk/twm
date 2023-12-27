@@ -2510,7 +2510,7 @@ InstallWindowColormaps(int type, TwmWindow *tmp)
 
     state = CM_INSTALLED;
 
-    for (i = n = 0; i < number_cwins; i++) {
+    for (i = 0; i < number_cwins; i++) {
         cwin = cwins[i];
         cmap = cwin->colormap;
         cmap->state |= CM_INSTALLABLE;
