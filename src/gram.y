@@ -667,9 +667,9 @@ yyerror(const char *s)
 static void
 RemoveDQuote(char *str)
 {
-    register char *i, *o;
-    register int n;
-    register int count;
+    char *i, *o;
+    int n;
+    int count;
 
     for (i = str + 1, o = str; *i && *i != '\"'; o++) {
         if (*i == '\\') {
