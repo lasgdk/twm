@@ -522,7 +522,7 @@ main(int argc, char *argv[])
         Scr->tbpm.resize = None;
         Scr->tbpm.question = None;
         Scr->tbpm.menu = None;
-        Scr->tbpm.delete = None;
+        Scr->tbpm.remove = None;
 
         InitVariables();
         InitMenus();

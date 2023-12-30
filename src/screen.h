@@ -56,7 +56,7 @@ typedef struct _TitlebarPixmaps {
     Pixmap resize;
     Pixmap question;
     Pixmap menu;
-    Pixmap delete;
+    Pixmap remove;
 } TitlebarPixmaps;
 
 typedef struct ScreenInfo {
