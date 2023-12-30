@@ -247,7 +247,7 @@ typedef struct TwmWindow {
     XSizeHints hints;           /* normal hints */
     XWMHints *wmhints;          /* WM hints */
     Window group;               /* group ID */
-    XClassHint class;
+    XClassHint xclass;
     struct WList *list;
     /***********************************************************************
      * color definitions per window

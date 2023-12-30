@@ -361,13 +361,13 @@ AddIconManager(TwmWindow *tmp_win)
     if (tmp_win->iconmgr || tmp_win->transient || Scr->NoIconManagers)
         return NULL;
 
-    if (LookInList(Scr->IconMgrNoShow, tmp_win->full_name, &tmp_win->class))
+    if (LookInList(Scr->IconMgrNoShow, tmp_win->full_name, &tmp_win->xclass))
         return NULL;
     if (Scr->IconManagerDontShow &&
-        !LookInList(Scr->IconMgrShow, tmp_win->full_name, &tmp_win->class))
+        !LookInList(Scr->IconMgrShow, tmp_win->full_name, &tmp_win->xclass))
         return NULL;
     if ((ip = (IconMgr *) LookInList(Scr->IconMgrs, tmp_win->full_name,
-                                     &tmp_win->class)) == NULL)
+                                     &tmp_win->xclass)) == NULL)
         ip = &Scr->iconmgr;
 
     tmp = malloc(sizeof(WList));
@@ -384,12 +384,12 @@ AddIconManager(TwmWindow *tmp_win)
     tmp->back = Scr->IconManagerC.back;
     tmp->highlight = Scr->IconManagerHighlight;
 
-    GetColorFromList(Scr->IconManagerFL, tmp_win->full_name, &tmp_win->class,
+    GetColorFromList(Scr->IconManagerFL, tmp_win->full_name, &tmp_win->xclass,
                      &tmp->fore);
-    GetColorFromList(Scr->IconManagerBL, tmp_win->full_name, &tmp_win->class,
+    GetColorFromList(Scr->IconManagerBL, tmp_win->full_name, &tmp_win->xclass,
                      &tmp->back);
     GetColorFromList(Scr->IconManagerHighlightL, tmp_win->full_name,
-                     &tmp_win->class, &tmp->highlight);
+                     &tmp_win->xclass, &tmp->highlight);
 
     h = Scr->IconManagerFont.height + 10;
     if (h < (siconify_height + 4))

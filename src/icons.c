@@ -341,7 +341,7 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
         icon_name = LookInNameList(Scr->IconNames, tmp_win->full_name);
         if (icon_name == NULL)
             icon_name = LookInList(Scr->IconNames, tmp_win->full_name,
-                                   &tmp_win->class);
+                                   &tmp_win->xclass);
 
         bm = None;
         if (icon_name != NULL) {
@@ -405,7 +405,7 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
         icon_name = LookInNameList(Scr->IconNames, tmp_win->full_name);
         if (icon_name == NULL)
             icon_name = LookInList(Scr->IconNames, tmp_win->full_name,
-                                   &tmp_win->class);
+                                   &tmp_win->xclass);
 
         bm = None;
         if (icon_name != NULL) {
