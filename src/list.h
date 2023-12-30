@@ -70,7 +70,7 @@ extern void AddToList(name_list ** list_head, char *name, char *ptr);
 extern void FreeList(name_list ** list);
 
 extern int GetColorFromList(name_list * list_head, const char *name,
-                            XClassHint *class, Pixel *ptr);
+                            XClassHint *xclass, Pixel *ptr);
 extern char *LookInList(name_list * list_head, const char *name,
                         XClassHint *xclass);
 extern char *LookInNameList(name_list * list_head, const char *name);
