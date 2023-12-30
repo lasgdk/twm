@@ -1037,7 +1037,7 @@ do_var_savecolor(int key)
     Cptr cptrav, cpnew;
 
     if (!chead) {
-        chead = malloc(sizeof(Cnode));
+        chead = (Cnode *) malloc(sizeof(Cnode));
         chead->i = key;
         chead->next = NULL;
     }
@@ -1046,7 +1046,7 @@ do_var_savecolor(int key)
         while (cptrav->next != NULL) {
             cptrav = cptrav->next;
         }
-        cpnew = malloc(sizeof(Cnode));
+        cpnew = (Cnode *) malloc(sizeof(Cnode));
         cpnew->i = key;
         cpnew->next = NULL;
         cptrav->next = cpnew;
@@ -1155,7 +1155,7 @@ do_squeeze_entry(name_list ** list, char *name, int justify, int num, int denom)
     if (HasShape) {
         SqueezeInfo *sinfo;
 
-        sinfo = malloc(sizeof(SqueezeInfo));
+        sinfo = (SqueezeInfo *) malloc(sizeof(SqueezeInfo));
 
         if (!sinfo) {
             parseWarning("unable to allocate %lu bytes for squeeze info",

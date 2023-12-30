@@ -90,7 +90,7 @@ AddToList(name_list ** list_head, char *name, char *ptr)
     if (!list_head)
         return;                 /* ignore empty inserts */
 
-    nptr = malloc(sizeof(name_list));
+    nptr = (name_list *) malloc(sizeof(name_list));
     if (nptr == NULL) {
         parseWarning("unable to allocate %lu bytes for name_list",
                      (unsigned long) sizeof(name_list));
