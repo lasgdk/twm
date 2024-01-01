@@ -417,8 +417,6 @@ extern Bool
 GetWMState(Window w, int *statep, Window *iwp);
 
 extern int
-yyparse(void);
-extern int
 yylex(void);
 
 extern void parseWarning(const char *, ...) GCC_PRINTFLIKE(1,2);
