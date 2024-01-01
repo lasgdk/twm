@@ -416,9 +416,6 @@ extern Bool RestartPreviousState;
 extern Bool
 GetWMState(Window w, int *statep, Window *iwp);
 
-extern int
-yylex(void);
-
 extern void parseWarning(const char *, ...) GCC_PRINTFLIKE(1,2);
 
 extern Atom TwmAtoms[];
