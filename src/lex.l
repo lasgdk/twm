@@ -71,7 +71,6 @@ in this Software without prior written authorization from The Open Group.
 #include "parse.h"
 
 #ifdef FLEX_SCANNER
-int yylineno;
 
 #undef YY_INPUT
 #define YY_INPUT(buf,result,size) ((result) = doinput((buf),(size)))
