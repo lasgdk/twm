@@ -139,7 +139,7 @@ number                          [0-9]+
 
 #ifndef yywrap
 int
-yywrap()
+yywrap(void)
 {
     return (1);
 }
