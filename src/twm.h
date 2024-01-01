@@ -74,10 +74,6 @@ from The Open Group.
 #include <X11/StringDefs.h>
 #include <X11/Intrinsic.h>
 
-#ifndef GCC_NORETURN
-#define GCC_NORETURN _X_NORETURN
-#endif
-
 #ifndef WithdrawnState
 #define WithdrawnState 0
 #endif
@@ -394,7 +390,7 @@ NewBitmapCursor(Cursor *cp, char *source, char *mask);
 extern Pixmap
 CreateMenuIcon(int height, unsigned int *widthp, unsigned int *heightp);
 
-extern void twmError(const char *, ...) _X_ATTRIBUTE_PRINTF(1,2) GCC_NORETURN;
+extern void twmError(const char *, ...) _X_ATTRIBUTE_PRINTF(1,2) _X_NORETURN;
 extern void twmWarning(const char *, ...) _X_ATTRIBUTE_PRINTF(1,2);
 extern void twmVerbose(const char *, ...) _X_ATTRIBUTE_PRINTF(1,2);
 extern void twmMessage(const char *, ...) _X_ATTRIBUTE_PRINTF(1,2);
