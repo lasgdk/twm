@@ -1217,6 +1217,7 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
     int do_next_action = TRUE;
     int moving_icon = FALSE;
     Bool fromtitlebar = False;
+    unsigned bw = 0;
 
     RootFunction = 0;
     if (Cancel)
@@ -1479,7 +1480,7 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
 
         XGetGeometry(dpy, w, &JunkRoot, &origDragX, &origDragY,
                      (unsigned int *) &DragWidth, (unsigned int *) &DragHeight,
-                     &JunkBW, &JunkDepth);
+                     &bw, &JunkDepth);
 
         origX = eventp->xbutton.x_root;
         origY = eventp->xbutton.y_root;
@@ -1498,12 +1499,12 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
             ConstMoveDir = MOVE_NONE;
             ConstMoveX =
                 (int) ((unsigned) eventp->xbutton.x_root - (unsigned) DragX -
-                       JunkBW);
+                       bw);
             ConstMoveY =
                 (int) ((unsigned) eventp->xbutton.y_root - (unsigned) DragY -
-                       JunkBW);
-            width = (int) ((unsigned) DragWidth + 2 * JunkBW);
-            height = (int) ((unsigned) DragHeight + 2 * JunkBW);
+                       bw);
+            width = (int) ((unsigned) DragWidth + 2 * bw);
+            height = (int) ((unsigned) DragHeight + 2 * bw);
             ConstMoveXL = ConstMoveX + width / 3;
             ConstMoveXR = ConstMoveX + 2 * (width / 3);
             ConstMoveYT = ConstMoveY + height / 3;
@@ -1527,10 +1528,10 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
                  * MoveOutline's below.
                  */
                 MoveOutline(rootw,
-                            (int) ((unsigned) origDragX - JunkBW),
-                            (int) ((unsigned) origDragY - JunkBW),
-                            (int) ((unsigned) DragWidth + 2 * JunkBW),
-                            (int) ((unsigned) DragHeight + 2 * JunkBW),
+                            (int) ((unsigned) origDragX - bw),
+                            (int) ((unsigned) origDragY - bw),
+                            (int) ((unsigned) DragWidth + 2 * bw),
+                            (int) ((unsigned) DragHeight + 2 * bw),
                             tmp_win->frame_bw,
                             moving_icon ? 0 : tmp_win->title_height);
                 /*
@@ -1660,13 +1661,13 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
                 case MOVE_VERT:
                     ConstMoveY =
                         (int) ((unsigned) eventp->xmotion.y_root -
-                               (unsigned) DragY - JunkBW);
+                               (unsigned) DragY - bw);
                     break;
 
                 case MOVE_HORIZ:
                     ConstMoveX =
                         (int) ((unsigned) eventp->xmotion.x_root -
-                               (unsigned) DragX - JunkBW);
+                               (unsigned) DragX - bw);
                     break;
                 }
 
@@ -1675,8 +1676,8 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
 
                     xl = ConstMoveX;
                     yt = ConstMoveY;
-                    w2 = (int) ((unsigned) DragWidth + 2 * JunkBW);
-                    h = (int) ((unsigned) DragHeight + 2 * JunkBW);
+                    w2 = (int) ((unsigned) DragWidth + 2 * bw);
+                    h = (int) ((unsigned) DragHeight + 2 * bw);
 
                     if (Scr->DontMoveOff && MoveFunction != F_FORCEMOVE) {
                         int xr = xl + w2;
@@ -1707,16 +1708,16 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
 
                 if (!menuFromFrameOrWindowOrTitlebar) {
                     xl = (int) ((unsigned) eventp->xmotion.x_root -
-                                (unsigned) DragX - JunkBW);
+                                (unsigned) DragX - bw);
                     yt = (int) ((unsigned) eventp->xmotion.y_root -
-                                (unsigned) DragY - JunkBW);
+                                (unsigned) DragY - bw);
                 }
                 else {
                     xl = (int) (eventp->xmotion.x_root - (DragWidth / 2));
                     yt = (int) (eventp->xmotion.y_root - (DragHeight / 2));
                 }
-                w2 = (int) ((unsigned) DragWidth + 2 * JunkBW);
-                h = (int) ((unsigned) DragHeight + 2 * JunkBW);
+                w2 = (int) ((unsigned) DragWidth + 2 * bw);
+                h = (int) ((unsigned) DragHeight + 2 * bw);
 
                 if (Scr->DontMoveOff && MoveFunction != F_FORCEMOVE) {
                     int xr = xl + w2;
