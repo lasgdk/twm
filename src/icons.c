@@ -173,12 +173,15 @@ IconUp(TwmWindow *tmp_win)
         return;
 
     if (tmp_win->icon_moved) {
+        unsigned width = 0;
+        unsigned height = 0;
+
         if (!XGetGeometry(dpy, tmp_win->icon_w, &JunkRoot, &defx, &defy,
-                          &JunkWidth, &JunkHeight, &JunkBW, &JunkDepth))
+                          &width, &height, &JunkBW, &JunkDepth))
             return;
 
-        x = defx + ((int) JunkWidth) / 2;
-        y = defy + ((int) JunkHeight) / 2;
+        x = defx + ((int) width) / 2;
+        y = defy + ((int) height) / 2;
 
         for (ir = Scr->FirstRegion; ir; ir = ir->next) {
             if (x >= ir->x && x < (ir->x + ir->w) &&
