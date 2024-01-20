@@ -432,29 +432,30 @@ AddWindow(Window w, int iconm, IconMgr *iconp)
                  */
                 while (TRUE) {
                     int stat;
+                    Window root = None;
+                    unsigned mask = 0;
 
                     XUngrabServer(dpy);
                     XSync(dpy, 0);
                     XGrabServer(dpy);
 
-                    JunkMask = 0;
-                    if (!XQueryPointer(dpy, Scr->Root, &JunkRoot,
+                    if (!XQueryPointer(dpy, Scr->Root, &root,
                                        &JunkChild, &JunkX, &JunkY,
-                                       &AddingX, &AddingY, &JunkMask))
-                        JunkMask = 0;
+                                       &AddingX, &AddingY, &mask))
+                        mask = 0;
 
-                    JunkMask &= (Button1Mask | Button2Mask | Button3Mask |
+                    mask &= (Button1Mask | Button2Mask | Button3Mask |
                                  Button4Mask | Button5Mask);
 
                     /*
                      * watch out for changing screens
                      */
                     if (firsttime) {
-                        if (JunkRoot != Scr->Root) {
+                        if (root != Scr->Root) {
                             register int scrnum;
 
                             for (scrnum = 0; scrnum < NumScreens; scrnum++) {
-                                if (JunkRoot == RootWindow(dpy, scrnum))
+                                if (root == RootWindow(dpy, scrnum))
                                     break;
                             }
 
@@ -467,7 +468,7 @@ AddWindow(Window w, int iconm, IconMgr *iconp)
                     /*
                      * wait for buttons to come up; yuck
                      */
-                    if (JunkMask != 0)
+                    if (mask != 0)
                         continue;
 
                     /*
