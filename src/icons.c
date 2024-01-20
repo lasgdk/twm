@@ -163,6 +163,7 @@ IconUp(TwmWindow *tmp_win)
     int x, y;
     int defx, defy;
     struct IconRegion *ir;
+    unsigned udummy = 0;
     Window wdummy = None;
 
     /*
@@ -178,7 +179,7 @@ IconUp(TwmWindow *tmp_win)
         unsigned height = 0;
 
         if (!XGetGeometry(dpy, tmp_win->icon_w, &wdummy, &defx, &defy,
-                          &width, &height, &JunkBW, &JunkDepth))
+                          &width, &height, &udummy, &udummy))
             return;
 
         x = defx + ((int) width) / 2;
@@ -321,6 +322,7 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
     Pixmap pm = None;           /* tmp pixmap variable */
     int final_x, final_y;
     int dummy = 0;
+    unsigned udummy = 0;
     Window wdummy = None;
 
     FB(tmp_win->iconc.fore, tmp_win->iconc.back);
@@ -354,8 +356,8 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
         if (bm != None) {
             XGetGeometry(dpy, bm, &wdummy, &dummy, &dummy,
                          (unsigned int *) &tmp_win->icon_width,
-                         (unsigned int *) &tmp_win->icon_height, &JunkBW,
-                         &JunkDepth);
+                         (unsigned int *) &tmp_win->icon_height, &udummy,
+                         &udummy);
 
             pm = XCreatePixmap(dpy, Scr->Root, (unsigned) tmp_win->icon_width,
                                (unsigned) tmp_win->icon_height,
@@ -380,8 +382,8 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
         XGetGeometry(dpy, tmp_win->wmhints->icon_pixmap,
                      &wdummy, &dummy, &dummy,
                      (unsigned int *) &tmp_win->icon_width,
-                     (unsigned int *) &tmp_win->icon_height, &JunkBW,
-                     &JunkDepth);
+                     (unsigned int *) &tmp_win->icon_height, &udummy,
+                     &udummy);
 
         pm = XCreatePixmap(dpy, Scr->Root,
                            (unsigned) tmp_win->icon_width,
@@ -418,8 +420,8 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
         if (bm != None) {
             XGetGeometry(dpy, bm, &wdummy, &dummy, &dummy,
                          (unsigned int *) &tmp_win->icon_width,
-                         (unsigned int *) &tmp_win->icon_height, &JunkBW,
-                         &JunkDepth);
+                         (unsigned int *) &tmp_win->icon_height, &udummy,
+                         &udummy);
 
             pm = XCreatePixmap(dpy, Scr->Root, (unsigned) tmp_win->icon_width,
                                (unsigned) tmp_win->icon_height,
@@ -480,8 +482,8 @@ CreateIconWindow(TwmWindow *tmp_win, int def_x, int def_y)
         if (tmp_win->forced ||
             XGetGeometry(dpy, tmp_win->icon_w, &wdummy, &dummy, &dummy,
                          (unsigned int *) &tmp_win->icon_w_width,
-                         (unsigned int *) &tmp_win->icon_w_height, &JunkBW,
-                         &JunkDepth) == 0) {
+                         (unsigned int *) &tmp_win->icon_w_height, &udummy,
+                         &udummy) == 0) {
             tmp_win->icon_w = None;
             tmp_win->wmhints->flags &= ~IconWindowHint;
         }

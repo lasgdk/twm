@@ -138,8 +138,6 @@ int ParseError;                 /* error parsing the .twmrc file */
 
 int HandlingEvents = FALSE;     /* are we handling events yet? */
 
-unsigned int JunkWidth, JunkHeight, JunkBW, JunkDepth, JunkMask;
-
 char *ProgramName;
 int Argc;
 char **Argv;
@@ -816,10 +814,11 @@ RestoreWithdrawnLocation(TwmWindow *tmp)
     int gravx, gravy;
     unsigned int bw;
     XWindowChanges xwc;
+    unsigned udummy = 0;
     Window wdummy = None;
 
     if (XGetGeometry(dpy, tmp->w, &wdummy, &xwc.x, &xwc.y,
-                     &JunkWidth, &JunkHeight, &bw, &JunkDepth)) {
+                     &udummy, &udummy, &bw, &udummy)) {
         unsigned mask;
 
         GetGravityOffsets(tmp, &gravx, &gravy);

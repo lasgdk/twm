@@ -372,7 +372,6 @@ extern int ParseError;
 
 extern int HandlingEvents;
 
-extern unsigned int JunkWidth, JunkHeight, JunkBW, JunkDepth, JunkMask;
 extern XGCValues Gcv;
 extern int InfoLines;
 extern char Info[][INFO_SIZE];
