@@ -76,7 +76,7 @@ extern Bool StashEventTime(XEvent *ev);
 extern Window WindowOfEvent(XEvent *e);
 extern Bool DispatchEvent2(void);
 extern Bool DispatchEvent(void);
-extern void HandleEvents(void) _X_NORETURN;
+extern void HandleEvents(XtAppContext) _X_NORETURN;
 extern void HandleColormapNotify(void);
 extern void HandleVisibilityNotify(void);
 extern void HandleKeyPress(void);
