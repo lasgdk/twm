@@ -138,8 +138,6 @@ int ParseError;                 /* error parsing the .twmrc file */
 
 int HandlingEvents = FALSE;     /* are we handling events yet? */
 
-int JunkX;                      /* junk variable */
-int JunkY;                      /* junk variable */
 unsigned int JunkWidth, JunkHeight, JunkBW, JunkDepth, JunkMask;
 
 char *ProgramName;
@@ -553,9 +551,6 @@ main(int argc, char *argv[])
 
         XGrabServer(dpy);
         XSync(dpy, 0);
-
-        JunkX = 0;
-        JunkY = 0;
 
         XQueryTree(dpy, Scr->Root, &root, &parent, &children, &nchildren);
         CreateIconManagers();

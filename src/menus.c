@@ -1120,6 +1120,7 @@ resizeFromCenter(Window w, TwmWindow *tmp_win)
 {
     int lastx, lasty, bw2;
     XEvent event;
+    int dummy = 0;
     Window wdummy = None;
 
     bw2 = tmp_win->frame_bw * 2;
@@ -1130,7 +1131,7 @@ resizeFromCenter(Window w, TwmWindow *tmp_win)
                  &JunkBW, &JunkDepth);
     XWarpPointer(dpy, None, w, 0, 0, 0, 0, DragWidth / 2, DragHeight / 2);
     XQueryPointer(dpy, Scr->Root, &wdummy,
-                  &wdummy, &JunkX, &JunkY, &AddingX, &AddingY, &JunkMask);
+                  &wdummy, &dummy, &dummy, &AddingX, &AddingY, &JunkMask);
     lastx = -10000;
     lasty = -10000;
     MenuStartResize(tmp_win, origDragX, origDragY, DragWidth, DragHeight);
@@ -1164,7 +1165,7 @@ resizeFromCenter(Window w, TwmWindow *tmp_win)
          * grab the server.
          */
         XQueryPointer(dpy, Scr->Root, &wdummy, &wdummy,
-                      &JunkX, &JunkY, &AddingX, &AddingY, &JunkMask);
+                      &dummy, &dummy, &AddingX, &AddingY, &JunkMask);
 
         if (lastx != AddingX || lasty != AddingY) {
             MenuDoResize(AddingX, AddingY, tmp_win);
@@ -1220,6 +1221,7 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
     int moving_icon = FALSE;
     Bool fromtitlebar = False;
     unsigned bw = 0;
+    int dummy = 0;
     Window wdummy = None;
 
     RootFunction = 0;
@@ -1517,7 +1519,7 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
                          0, 0, 0, 0, DragWidth / 2, DragHeight / 2);
 
             XQueryPointer(dpy, w, &wdummy, &wdummy,
-                          &JunkX, &JunkY, &DragX, &DragY, &JunkMask);
+                          &dummy, &dummy, &DragX, &DragY, &JunkMask);
         }
         last_time = eventp->xbutton.time;
 
@@ -1633,7 +1635,7 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
 
             XQueryPointer(dpy, rootw, &(eventp->xmotion.root), &wdummy,
                           &(eventp->xmotion.x_root), &(eventp->xmotion.y_root),
-                          &JunkX, &JunkY, &JunkMask);
+                          &dummy, &dummy, &JunkMask);
 
             if (DragWindow == None &&
                 abs(eventp->xmotion.x_root - origX) < Scr->MoveDelta &&
@@ -1658,7 +1660,7 @@ ExecuteFunction(int func, const char *action, Window w, TwmWindow *tmp_win,
                         ConstMoveDir = MOVE_VERT;
 
                     XQueryPointer(dpy, DragWindow, &wdummy, &wdummy,
-                                  &JunkX, &JunkY, &DragX, &DragY, &JunkMask);
+                                  &dummy, &dummy, &DragX, &DragY, &JunkMask);
                     break;
 
                 case MOVE_VERT:
@@ -2530,7 +2532,7 @@ Identify(TwmWindow *t)
     Info[n++][0] = '\0';
 
     if (t) {
-        XGetGeometry(dpy, t->w, &wdummy, &JunkX, &JunkY,
+        XGetGeometry(dpy, t->w, &wdummy, &dummy, &dummy,
                      &wwidth, &wheight, &bw, &depth);
         (void) XTranslateCoordinates(dpy, t->w, Scr->Root, 0, 0, &x, &y, &junk);
         snprintf(Info[n++], INFO_SIZE,

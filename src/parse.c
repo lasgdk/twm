@@ -750,6 +750,7 @@ do_string_keyword(int keyword, char *s)
     unsigned width = 0;
     unsigned height = 0;
     unsigned mask = 0;
+    int dummy = 0;
 
     switch (keyword) {
     case kws_UsePPosition:
@@ -801,7 +802,7 @@ do_string_keyword(int keyword, char *s)
         return 1;
 
     case kws_MaxWindowSize:
-        mask = (unsigned) XParseGeometry(s, &JunkX, &JunkY, &width, &height);
+        mask = (unsigned) XParseGeometry(s, &dummy, &dummy, &width, &height);
         if ((mask & (WidthValue | HeightValue)) !=
             (WidthValue | HeightValue)) {
             parseWarning("bad MaxWindowSize \"%s\"", s);
