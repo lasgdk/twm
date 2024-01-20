@@ -330,8 +330,9 @@ WriteWinConfigEntry(FILE *configFile, TwmWindow *theWindow,
 
     if (theWindow->icon_w) {
         int icon_x, icon_y;
+        Window wdummy = None;
 
-        XGetGeometry(dpy, theWindow->icon_w, &JunkRoot, &icon_x,
+        XGetGeometry(dpy, theWindow->icon_w, &wdummy, &icon_x,
                      &icon_y, &JunkWidth, &JunkHeight, &JunkBW, &JunkDepth);
 
         if (!write_short(configFile, (short) icon_x))

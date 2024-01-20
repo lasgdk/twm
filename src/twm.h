@@ -372,8 +372,6 @@ extern int ParseError;
 
 extern int HandlingEvents;
 
-extern Window JunkRoot;
-extern Window JunkChild;
 extern int JunkX;
 extern int JunkY;
 extern unsigned int JunkWidth, JunkHeight, JunkBW, JunkDepth, JunkMask;
