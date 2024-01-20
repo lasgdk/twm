@@ -90,7 +90,7 @@ in this Software without prior written authorization from The Open Group.
 
 static void InitVariables(void);
 
-XtSignalId si;
+static XtSignalId si;
 
 Display *dpy = NULL;            /* which display are we talking to */
 Window ResizeWindow;            /* the window we are resizing */
