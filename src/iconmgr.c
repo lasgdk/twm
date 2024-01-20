@@ -73,26 +73,25 @@ CreateIconManagers(void)
     }
 
     for (p = &Scr->iconmgr; p != NULL; p = p->next) {
-        int mask = XParseGeometry(p->geometry, &JunkX, &JunkY,
+        int x = 0;
+        int y = 0;
+        int mask = XParseGeometry(p->geometry, &x, &y,
                                   (unsigned int *) &p->width,
                                   (unsigned int *) &p->height);
 
         if (mask & XNegative)
-            JunkX = Scr->MyDisplayWidth - p->width -
-                (2 * Scr->BorderWidth) + JunkX;
+            x += Scr->MyDisplayWidth - p->width - (2 * Scr->BorderWidth);
 
         if (mask & YNegative)
-            JunkY = Scr->MyDisplayHeight - p->height -
-                (2 * Scr->BorderWidth) + JunkY;
+            y += Scr->MyDisplayHeight - p->height - (2 * Scr->BorderWidth);
 
         background = Scr->IconManagerC.back;
         GetColorFromList(Scr->IconManagerBL, p->name, (XClassHint *) NULL,
                          &background);
 
-        p->w = XCreateSimpleWindow(dpy, Scr->Root,
-                                   JunkX, JunkY, (unsigned) p->width,
-                                   (unsigned) p->height, 1, Scr->Black,
-                                   background);
+        p->w = XCreateSimpleWindow(dpy, Scr->Root, x, y,
+                                   (unsigned) p->width, (unsigned) p->height,
+                                   1, Scr->Black, background);
 
         snprintf(str, sizeof(str), "%s Icon Manager", p->name);
         snprintf(str1, sizeof(str1), "%s Icons", p->name);
