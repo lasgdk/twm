@@ -97,7 +97,6 @@ Display *dpy = NULL;            /* which display are we talking to */
 Window ResizeWindow;            /* the window we are resizing */
 
 int MultiScreen = TRUE;         /* try for more than one screen? */
-int NoPrintscreens = False;     /* ignore special handling of print screens? */
 int NumScreens;                 /* number of screens in ScreenList */
 int HasShape;                   /* server supports shape extension? */
 
@@ -639,8 +638,7 @@ main(int argc, char *argv[])
 
     if (numManaged == 0) {
         if (MultiScreen && NumScreens > 0) {
-            twmError("unable to find any unmanaged %sscreens.\n",
-                     NoPrintscreens ? "" : "video ");
+            twmError("unable to find any unmanaged video screens.\n");
         }
         exit(EXIT_FAILURE);
     }
