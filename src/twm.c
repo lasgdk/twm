@@ -118,7 +118,6 @@ static int CatchRedirectError(Display *dpy, XErrorEvent *event);        /* for e
 static void sigHandler(int);
 char Info[INFO_LINES][INFO_SIZE];       /* info strings to print */
 int InfoLines;
-static char *InitFile = NULL;
 
 Cursor UpperLeftCursor;         /* upper Left corner cursor */
 Cursor RightButt;
@@ -219,6 +218,7 @@ main(int argc, char *argv[])
     char *client_id = NULL;
     char *loc;
     int MultiScreen = TRUE;         /* try for more than one screen? */
+    char *InitFile = NULL;
 
     ProgramName = argv[0];
     Argc = argc;
