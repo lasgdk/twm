@@ -96,7 +96,6 @@ XtSignalId si;
 Display *dpy = NULL;            /* which display are we talking to */
 Window ResizeWindow;            /* the window we are resizing */
 
-int MultiScreen = TRUE;         /* try for more than one screen? */
 int NumScreens;                 /* number of screens in ScreenList */
 int HasShape;                   /* server supports shape extension? */
 
@@ -219,6 +218,7 @@ main(int argc, char *argv[])
     char *restore_filename = NULL;
     char *client_id = NULL;
     char *loc;
+    int MultiScreen = TRUE;         /* try for more than one screen? */
 
     ProgramName = argv[0];
     Argc = argc;

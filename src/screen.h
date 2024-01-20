@@ -251,7 +251,6 @@ typedef struct ScreenInfo {
     FuncKey FuncKeyRoot;
 } ScreenInfo;
 
-extern int MultiScreen;
 extern int NumScreens;
 extern ScreenInfo **ScreenList;
 extern ScreenInfo *Scr;
