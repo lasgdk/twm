@@ -161,6 +161,7 @@ extern int MenuDepth;
 #define COLORMAP_DEFAULT "default"
 
 extern void InitMenus(void);
+extern void InitMenusFirst(void);
 extern Bool AddFuncKey(char *name, int cont, int mods, int func, char *win_name,
                        char *action);
 extern int CreateTitleButton(const char *name, int func, const char *action,

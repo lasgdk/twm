@@ -532,6 +532,8 @@ main(int argc, char *argv[])
 
         InitVariables();
         InitMenus();
+        if (FirstScreen)
+            InitMenusFirst();
 
         /* Parse it once for each screen. */
         ParseTwmrc(InitFile);
