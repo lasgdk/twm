@@ -71,9 +71,6 @@ in this Software without prior written authorization from The Open Group.
 #include <X11/Xatom.h>
 #include <X11/extensions/sync.h>
 
-#ifndef SYSTEM_INIT_FILE
-#define SYSTEM_INIT_FILE "/usr/lib/X11/twm/system.twmrc"
-#endif
 #define BUF_LEN 300
 
 static FILE *twmrc;
@@ -200,7 +197,7 @@ ParseTwmrc(char *filename)
             break;
 
         case 3:                /* system.twmrc */
-            cp = SYSTEM_INIT_FILE;
+            cp = DATADIR "/X11/twm/system.twmrc";
             break;
         }
 

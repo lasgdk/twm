@@ -316,7 +316,7 @@ main(int argc, char *argv[])
 
     si = XtAppAddSignal(appContext, Done, NULL);
 
-    if (!(dpy = XtOpenDisplay(appContext, display_name, "twm", "twm",
+    if (!(dpy = XtOpenDisplay(appContext, display_name, APP_NAME, APP_CLASS,
                               NULL, 0, &zero, NULL))) {
         twmError("unable to open display \"%s\"", XDisplayName(display_name));
     }

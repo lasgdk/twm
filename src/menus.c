@@ -2529,8 +2529,8 @@ Identify(TwmWindow *t)
     Window wdummy = None;
 
     n = 0;
-    snprintf(Info[n++], INFO_SIZE, "Twm version:  %s, %s",
-             XVENDORNAME, XORG_RELEASE);
+    snprintf(Info[n++], INFO_SIZE, "Twm version:  %s, Release %s",
+             XVENDORNAME, APP_VERSION);
     Info[n++][0] = '\0';
 
     if (t) {
