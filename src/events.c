@@ -69,7 +69,6 @@ in this Software without prior written authorization from The Open Group.
 #include "util.h"
 #include "screen.h"
 #include "icons.h"
-#include "version.h"
 
 #ifdef HAVE_XRANDR
 #include <X11/extensions/Xrandr.h>

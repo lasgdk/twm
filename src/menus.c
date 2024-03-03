@@ -77,7 +77,6 @@ in this Software without prior written authorization from The Open Group.
 #include "icons.h"
 #include "session.h"
 #include <X11/Xmu/CharSet.h>
-#include "version.h"
 #include <X11/extensions/sync.h>
 #include <X11/SM/SMlib.h>
 
@@ -2530,7 +2529,8 @@ Identify(TwmWindow *t)
     Window wdummy = None;
 
     n = 0;
-    snprintf(Info[n++], INFO_SIZE, "Twm version:  %s", Version);
+    snprintf(Info[n++], INFO_SIZE, "Twm version:  %s, %s",
+             XVENDORNAME, XORG_RELEASE);
     Info[n++][0] = '\0';
 
     if (t) {

@@ -66,8 +66,6 @@ twm_SOURCES =		\
 	twm.h		\
 	util.c		\
 	util.h		\
-	version.c	\
-	version.h	\
 	gram.y		\
 	lex.l
 
