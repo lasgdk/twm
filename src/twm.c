@@ -72,7 +72,6 @@ in this Software without prior written authorization from The Open Group.
 #include "menus.h"
 #include "events.h"
 #include "util.h"
-#include "gram.h"
 #include "screen.h"
 #include "parse.h"
 #include "session.h"

@@ -66,7 +66,6 @@ in this Software without prior written authorization from The Open Group.
 #include "screen.h"
 #include "menus.h"
 #include "util.h"
-#include "gram.h"
 #include "parse.h"
 
 #include <X11/Xatom.h>

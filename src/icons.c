@@ -35,7 +35,6 @@ in this Software without prior written authorization from The Open Group.
 #include "twm.h"
 #include "screen.h"
 #include "icons.h"
-#include "gram.h"
 #include "parse.h"
 #include "util.h"
 

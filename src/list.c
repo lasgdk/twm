@@ -61,7 +61,7 @@ in this Software without prior written authorization from The Open Group.
 #include <stdio.h>
 #include "twm.h"
 #include "screen.h"
-#include "gram.h"
+#include "parse.h"
 #include "util.h"
 
 struct name_list_struct {

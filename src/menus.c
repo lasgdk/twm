@@ -70,7 +70,6 @@ in this Software without prior written authorization from The Open Group.
 #include "events.h"
 #include "util.h"
 #include "parse.h"
-#include "gram.h"
 #include "screen.h"
 #include "menus.h"
 #include "iconmgr.h"

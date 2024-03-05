@@ -61,6 +61,7 @@ in this Software without prior written authorization from The Open Group.
 #define PARSE_H
 
 #include "list.h"
+#include "gram.h"
 
 extern void assign_var_savecolor(void);
 extern int do_single_keyword(int keyword);
