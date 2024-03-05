@@ -100,7 +100,6 @@ static int color;
 int mods = 0;
 unsigned int mods_used = (ShiftMask | ControlMask | Mod1Mask);
 
-extern int yylineno;
 extern int yylex(void);
 static void yyerror(const char *s);
 
