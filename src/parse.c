@@ -71,20 +71,12 @@ in this Software without prior written authorization from The Open Group.
 #include <X11/Xatom.h>
 #include <X11/extensions/sync.h>
 
-#define BUF_LEN 300
-
-static FILE *twmrc;
-static int ptr = 0;
-static int len = 0;
-static unsigned char buff[BUF_LEN + 1];
 static unsigned char overflowbuff[20];  /* really only need one */
 static int overflowlen;
 static unsigned char *buffer;
 static size_t buffer_len;
 static size_t buffer_pos;
 
-static int twmFileInput(void);
-static int twmStringListInput(void);
 static int ParseUsePPosition(char *s);
 
 extern int yylineno;
@@ -93,30 +85,62 @@ extern size_t defTwmrc_len;
 
 int ConstrainedMoveTime = 400;  /* milliseconds, event times */
 
-static int (*twmInputFunc) (void);
-
 static const char *twmInputFile;
+
+static int
+preread_file(FILE *file)
+{
+    long tmp;
+
+    buffer = NULL;
+    buffer_pos = 0;
+
+    if (fseek(file, 0, SEEK_END) != 0) {
+        return FALSE;
+    }
+
+    if ((tmp = ftell(file)) < 0) {
+        return FALSE;
+    }
+
+    buffer_len = (size_t) tmp;
+
+    if (fseek(file, 0, SEEK_SET) != 0) {
+        return FALSE;
+    }
+
+    if (!(buffer = malloc(buffer_len))) {
+        return FALSE;
+    }
+
+    if (fread(buffer, 1, buffer_len, file) != buffer_len) {
+        return FALSE;
+    }
+
+    return TRUE;
+}
 
 int twmInput(void)
 {
     if (overflowlen)
         return (int) overflowbuff[--overflowlen];
 
-    return (*twmInputFunc)();
+    if (buffer_pos >= buffer_len) {
+        return -1;
+    }
+
+    return (int) buffer[buffer_pos++];
 }
 
 /**
  * parse the .twmrc file
  */
 static int
-doparse(int (*ifunc) (void), const char *srcname)
+doparse(const char *srcname)
 {
     mods = 0;
-    ptr = 0;
-    len = 0;
     yylineno = 1;
     ParseError = FALSE;
-    twmInputFunc = ifunc;
     twmInputFile = srcname;
     overflowlen = 0;
 
@@ -169,6 +193,7 @@ ParseTwmrc(char *filename)
     int homelen = 0;
     const char *cp = NULL;
     char tmpfilename[257];
+    FILE *twmrc;
 
     /*
      * If filename given, try it, else try ~/.twmrc.# then ~/.twmrc.  Then
@@ -215,8 +240,14 @@ ParseTwmrc(char *filename)
             twmWarning("unable to open twmrc file %s, using %s instead",
                        filename, cp);
         }
-        status = doparse(twmFileInput, cp);
+
+        status = preread_file(twmrc);
         fclose(twmrc);
+
+        if (status) {
+            status = doparse(cp);
+        }
+        free(buffer);
         return status;
     }
     else {
@@ -227,36 +258,8 @@ ParseTwmrc(char *filename)
         buffer = defTwmrc;
         buffer_len = defTwmrc_len;
         buffer_pos = 0;
-        return doparse(twmStringListInput, "built-in defaults");
+        return doparse("built-in defaults");
     }
-}
-
-/**
- *  redefinition of the lex input routine for file input
- *
- *  \return the next input character
- */
-static int
-twmFileInput(void)
-{
-    while (ptr == len) {
-        if (fgets((char *) buff, BUF_LEN, twmrc) == NULL)
-            return 0;
-
-        ptr = 0;
-        len = (int) strlen((char *) buff);
-    }
-    return ((int) buff[ptr++]);
-}
-
-static int
-twmStringListInput(void)
-{
-    if (buffer_pos >= buffer_len) {
-        return -1;
-    }
-
-    return (int) buffer[buffer_pos++];
 }
 
 /*
