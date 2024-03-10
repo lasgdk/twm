@@ -84,7 +84,6 @@ static unsigned char **stringListSource, *currentString;
 static int twmFileInput(void);
 static int twmStringListInput(void);
 static int ParseUsePPosition(char *s);
-static int ParseStringList(unsigned char **sl);
 
 extern int yylineno;
 
@@ -229,16 +228,10 @@ ParseTwmrc(char *filename)
             twmWarning("unable to open twmrc file %s,"
                        " using built-in defaults instead", filename);
         }
-        return ParseStringList(defTwmrc);
+        stringListSource = defTwmrc;
+        currentString = *defTwmrc;
+        return doparse(twmStringListInput, "string list", (char *) NULL);
     }
-}
-
-static int
-ParseStringList(unsigned char **sl)
-{
-    stringListSource = sl;
-    currentString = *sl;
-    return doparse(twmStringListInput, "string list", (char *) NULL);
 }
 
 /**
