@@ -90,10 +90,18 @@ extern int yylineno;
 
 int ConstrainedMoveTime = 400;  /* milliseconds, event times */
 
-int (*twmInputFunc) (void);
+static int (*twmInputFunc) (void);
 
 static const char *twmInputFile;
 static const char *twmInputType;
+
+int twmInput(void)
+{
+    if (overflowlen)
+        return (int) overflowbuff[--overflowlen];
+
+    return (*twmInputFunc)();
+}
 
 /**
  * parse the .twmrc file
@@ -241,9 +249,6 @@ ParseStringList(unsigned char **sl)
 static int
 twmFileInput(void)
 {
-    if (overflowlen)
-        return (int) overflowbuff[--overflowlen];
-
     while (ptr == len) {
         if (fgets((char *) buff, BUF_LEN, twmrc) == NULL)
             return 0;
@@ -257,9 +262,6 @@ twmFileInput(void)
 static int
 twmStringListInput(void)
 {
-    if (overflowlen)
-        return (int) overflowbuff[--overflowlen];
-
     /*
      * return the character currently pointed to
      */

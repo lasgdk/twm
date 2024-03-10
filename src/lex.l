@@ -84,7 +84,7 @@ doinput(char *buf, int size)
     if (size == 0)
         return (0);
 
-    if ((c = (*twmInputFunc) ()) <= 0)
+    if ((c = twmInput()) <= 0)
         return (0);
 
     buf[0] = (char) c;
@@ -151,6 +151,6 @@ yywrap(void)
 #undef output
 #undef feof
 #define unput(c)        twmUnput(c)
-#define input()         (*twmInputFunc)()
+#define input()         twmInput()
 #define output(c)       TwmOutput(c)
 #define feof()          (1)

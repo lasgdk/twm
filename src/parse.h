@@ -94,7 +94,7 @@ extern void twmUnput(int c);
 extern void do_squeeze_entry(name_list ** list, char *name, int justify,
                              int num, int denom);
 
-extern int (*twmInputFunc) (void);
+extern int twmInput(void);
 extern int ConstrainedMoveTime;
 extern unsigned char *defTwmrc[];
 extern int mods;
