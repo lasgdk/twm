@@ -92,7 +92,6 @@ int ConstrainedMoveTime = 400;  /* milliseconds, event times */
 static int (*twmInputFunc) (void);
 
 static const char *twmInputFile;
-static const char *twmInputType;
 
 int twmInput(void)
 {
@@ -104,10 +103,9 @@ int twmInput(void)
 
 /**
  * parse the .twmrc file
- *  \param filename the filename to parse.  NULL indicates $HOME/.twmrc
  */
 static int
-doparse(int (*ifunc) (void), const char *srctypename, const char *srcname)
+doparse(int (*ifunc) (void), const char *srcname)
 {
     mods = 0;
     ptr = 0;
@@ -116,7 +114,6 @@ doparse(int (*ifunc) (void), const char *srctypename, const char *srcname)
     ParseError = FALSE;
     twmInputFunc = ifunc;
     twmInputFile = srcname;
-    twmInputType = srctypename;
     overflowlen = 0;
 
     yyparse();
@@ -155,12 +152,7 @@ doparse(int (*ifunc) (void), const char *srctypename, const char *srcname)
                        &Scr->PointerForeground, &Scr->PointerBackground);
     }
     if (ParseError) {
-        if (srcname) {
-            twmWarning("errors found in twm %s \"%s\"", srctypename, srcname);
-        }
-        else {
-            twmWarning("errors found in twm %s", srctypename);
-        }
+        twmWarning("errors found in twm %s", srcname);
     }
     return (ParseError ? 0 : 1);
 }
@@ -219,7 +211,7 @@ ParseTwmrc(char *filename)
             twmWarning("unable to open twmrc file %s, using %s instead",
                        filename, cp);
         }
-        status = doparse(twmFileInput, "file", cp);
+        status = doparse(twmFileInput, cp);
         fclose(twmrc);
         return status;
     }
@@ -230,7 +222,7 @@ ParseTwmrc(char *filename)
         }
         stringListSource = defTwmrc;
         currentString = *defTwmrc;
-        return doparse(twmStringListInput, "string list", (char *) NULL);
+        return doparse(twmStringListInput, "built-in defaults");
     }
 }
 
@@ -1167,13 +1159,7 @@ parseWarning(const char *format, ...)
         va_list ap;
 
         va_start(ap, format);
-        if (twmInputFile != NULL) {
-            fprintf(stderr, "%s: line %d: ", twmInputFile, yylineno);
-        }
-        else {
-            fprintf(stderr, "%s[%s]: line %d: ", ProgramName, twmInputType,
-                    yylineno);
-        }
+        fprintf(stderr, "%s: line %d: ", twmInputFile, yylineno);
         vfprintf(stderr, format, ap);
         fputc('\n', stderr);
         va_end(ap);
