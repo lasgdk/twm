@@ -79,13 +79,17 @@ static int len = 0;
 static unsigned char buff[BUF_LEN + 1];
 static unsigned char overflowbuff[20];  /* really only need one */
 static int overflowlen;
-static unsigned char **stringListSource, *currentString;
+static unsigned char *buffer;
+static size_t buffer_len;
+static size_t buffer_pos;
 
 static int twmFileInput(void);
 static int twmStringListInput(void);
 static int ParseUsePPosition(char *s);
 
 extern int yylineno;
+extern unsigned char defTwmrc[];
+extern size_t defTwmrc_len;
 
 int ConstrainedMoveTime = 400;  /* milliseconds, event times */
 
@@ -220,8 +224,9 @@ ParseTwmrc(char *filename)
             twmWarning("unable to open twmrc file %s,"
                        " using built-in defaults instead", filename);
         }
-        stringListSource = defTwmrc;
-        currentString = *defTwmrc;
+        buffer = defTwmrc;
+        buffer_len = defTwmrc_len;
+        buffer_pos = 0;
         return doparse(twmStringListInput, "built-in defaults");
     }
 }
@@ -247,18 +252,11 @@ twmFileInput(void)
 static int
 twmStringListInput(void)
 {
-    /*
-     * return the character currently pointed to
-     */
-    if (currentString) {
-        unsigned int c = (unsigned int) *currentString++;
-
-        if (c)
-            return (int) c;     /* if non-nul char */
-        currentString = *++stringListSource;    /* advance to next bol */
-        return '\n';            /* but say that we hit last eol */
+    if (buffer_pos >= buffer_len) {
+        return -1;
     }
-    return 0;                   /* eof */
+
+    return (int) buffer[buffer_pos++];
 }
 
 /*

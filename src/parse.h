@@ -96,7 +96,6 @@ extern void do_squeeze_entry(name_list ** list, char *name, int justify,
 
 extern int twmInput(void);
 extern int ConstrainedMoveTime;
-extern unsigned char *defTwmrc[];
 extern int mods;
 
 #define F_NOP                   0
