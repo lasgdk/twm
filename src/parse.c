@@ -71,11 +71,18 @@ in this Software without prior written authorization from The Open Group.
 #include <X11/Xatom.h>
 #include <X11/extensions/sync.h>
 
+struct InputData {
+    const char *filename;
+    unsigned char *buffer;
+    size_t buffer_len;
+    size_t buffer_pos;
+    int free_buffer;
+};
+
+static struct InputData *inputData;
+
 static unsigned char overflowbuff[20];  /* really only need one */
 static int overflowlen;
-static unsigned char *buffer;
-static size_t buffer_len;
-static size_t buffer_pos;
 
 static int ParseUsePPosition(char *s);
 
@@ -85,39 +92,57 @@ extern size_t defTwmrc_len;
 
 int ConstrainedMoveTime = 400;  /* milliseconds, event times */
 
-static const char *twmInputFile;
+static int
+input_data_from_defaults(struct InputData* data)
+{
+    data->filename = "built-in defaults";
+    data->buffer = defTwmrc;
+    data->buffer_len = defTwmrc_len;
+    data->buffer_pos = 0;
+    data->free_buffer = FALSE;
+    return TRUE;
+}
 
 static int
-preread_file(FILE *file)
+input_data_from_file(struct InputData* data, const char *filename, FILE* file)
 {
     long tmp;
 
-    buffer = NULL;
-    buffer_pos = 0;
+    data->filename = filename;
+    data->buffer = NULL;
+    data->buffer_pos = 0;
+    data->free_buffer = TRUE;
 
     if (fseek(file, 0, SEEK_END) != 0) {
-        return FALSE;
+        goto error;
     }
 
     if ((tmp = ftell(file)) < 0) {
-        return FALSE;
+        goto error;
     }
 
-    buffer_len = (size_t) tmp;
+    data->buffer_len = (size_t) tmp;
 
     if (fseek(file, 0, SEEK_SET) != 0) {
-        return FALSE;
+        goto error;
     }
 
-    if (!(buffer = malloc(buffer_len))) {
-        return FALSE;
+    if (!(data->buffer = malloc(data->buffer_len))) {
+        goto error;
     }
 
-    if (fread(buffer, 1, buffer_len, file) != buffer_len) {
-        return FALSE;
+    if (fread(data->buffer, 1, data->buffer_len, file) != data->buffer_len) {
+        goto error;
     }
 
+    fclose(file);
     return TRUE;
+
+error:
+    free(data->buffer);
+    data->free_buffer = FALSE;
+    fclose(file);
+    return FALSE;
 }
 
 int twmInput(void)
@@ -125,24 +150,24 @@ int twmInput(void)
     if (overflowlen)
         return (int) overflowbuff[--overflowlen];
 
-    if (buffer_pos >= buffer_len) {
+    if (inputData->buffer_pos >= inputData->buffer_len) {
         return -1;
     }
 
-    return (int) buffer[buffer_pos++];
+    return (int) inputData->buffer[inputData->buffer_pos++];
 }
 
 /**
  * parse the .twmrc file
  */
 static int
-doparse(const char *srcname)
+doparse(struct InputData *data)
 {
     mods = 0;
     yylineno = 1;
     ParseError = FALSE;
-    twmInputFile = srcname;
     overflowlen = 0;
+    inputData = data;
 
     yyparse();
 
@@ -180,7 +205,7 @@ doparse(const char *srcname)
                        &Scr->PointerForeground, &Scr->PointerBackground);
     }
     if (ParseError) {
-        twmWarning("errors found in twm %s", srcname);
+        twmWarning("errors found in twm %s", data->filename);
     }
     return (ParseError ? 0 : 1);
 }
@@ -189,11 +214,13 @@ int
 ParseTwmrc(char *filename)
 {
     int i;
+    int status = FALSE;
     char *home = NULL;
     int homelen = 0;
     const char *cp = NULL;
     char tmpfilename[257];
     FILE *twmrc;
+    struct InputData data;
 
     /*
      * If filename given, try it, else try ~/.twmrc.# then ~/.twmrc.  Then
@@ -234,32 +261,36 @@ ParseTwmrc(char *filename)
     }
 
     if (twmrc) {
-        int status;
-
         if (filename && cp != filename) {
             twmWarning("unable to open twmrc file %s, using %s instead",
                        filename, cp);
         }
 
-        status = preread_file(twmrc);
-        fclose(twmrc);
+        status = input_data_from_file(&data, cp, twmrc);
 
         if (status) {
-            status = doparse(cp);
+            status = doparse(&data);
         }
-        free(buffer);
-        return status;
     }
     else {
         if (filename) {
             twmWarning("unable to open twmrc file %s,"
                        " using built-in defaults instead", filename);
         }
-        buffer = defTwmrc;
-        buffer_len = defTwmrc_len;
-        buffer_pos = 0;
-        return doparse("built-in defaults");
+
+        input_data_from_defaults(&data);
+        status = doparse(&data);
     }
+
+    if (twmrc) {
+        fclose(twmrc);
+    }
+
+    if (data.free_buffer) {
+        free(data.buffer);
+    }
+
+    return status;
 }
 
 /*
@@ -1160,7 +1191,7 @@ parseWarning(const char *format, ...)
         va_list ap;
 
         va_start(ap, format);
-        fprintf(stderr, "%s: line %d: ", twmInputFile, yylineno);
+        fprintf(stderr, "%s: line %d: ", inputData->filename, yylineno);
         vfprintf(stderr, format, ap);
         fputc('\n', stderr);
         va_end(ap);
