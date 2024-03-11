@@ -104,9 +104,18 @@ input_data_from_defaults(struct InputData* data)
 }
 
 static int
-input_data_from_file(struct InputData* data, const char *filename, FILE* file)
+input_data_from_file(struct InputData* data, const char *filename)
 {
     long tmp;
+    FILE *file;
+
+    if (!filename) {
+        return FALSE;
+    }
+
+    if (!(file = fopen(filename, "r"))) {
+        return FALSE;
+    }
 
     data->filename = filename;
     data->buffer = NULL;
@@ -213,78 +222,52 @@ doparse(struct InputData *data)
 int
 ParseTwmrc(char *filename)
 {
-    int i;
     int status = FALSE;
     char *home = NULL;
     int homelen = 0;
-    const char *cp = NULL;
     char tmpfilename[257];
-    FILE *twmrc;
     struct InputData data;
 
-    /*
-     * If filename given, try it, else try ~/.twmrc.# then ~/.twmrc.  Then
-     * try system.twmrc; finally using built-in defaults.
-     */
-    for (twmrc = NULL, i = 0; !twmrc && i < 4; i++) {
-        switch (i) {
-        case 0:                /* -f filename */
-            cp = filename;
-            break;
+    /* Try given file name */
+    status = input_data_from_file(&data, filename);
 
-        case 1:                /* ~/.twmrc.screennum */
-            if (!filename) {
-                home = getenv("HOME");
-                if (home) {
-                    homelen = (int) strlen(home);
-                    cp = tmpfilename;
-                    (void) snprintf(tmpfilename, sizeof(tmpfilename),
-                                    "%s/.twmrc.%d", home, Scr->screen);
-                    break;
-                }
-            }
-            continue;
+    if (!status) {
+        home = getenv("HOME");
+        if (home) {
+            homelen = (int) strlen(home);
 
-        case 2:                /* ~/.twmrc */
-            if (home) {
-                tmpfilename[homelen + 7] = '\0';
-            }
-            break;
-
-        case 3:                /* system.twmrc */
-            cp = DATADIR "/X11/twm/system.twmrc";
-            break;
-        }
-
-        if (cp)
-            twmrc = fopen(cp, "r");
-    }
-
-    if (twmrc) {
-        if (filename && cp != filename) {
-            twmWarning("unable to open twmrc file %s, using %s instead",
-                       filename, cp);
-        }
-
-        status = input_data_from_file(&data, cp, twmrc);
-
-        if (status) {
-            status = doparse(&data);
+            snprintf(tmpfilename, sizeof(tmpfilename), "%s/.twmrc.%d", home,
+                     Scr->screen);
         }
     }
-    else {
-        if (filename) {
-            twmWarning("unable to open twmrc file %s,"
-                       " using built-in defaults instead", filename);
-        }
 
-        input_data_from_defaults(&data);
-        status = doparse(&data);
+    /* Otherwise, try ~/.twmrc.# */
+    if (!status && home) {
+        status = input_data_from_file(&data, tmpfilename);
     }
 
-    if (twmrc) {
-        fclose(twmrc);
+    /* Otherwise, try ~/.twmrc */
+    if (!status && home) {
+        tmpfilename[homelen + 7] = '\0';
+        status = input_data_from_file(&data, tmpfilename);
     }
+
+    /* Otherwise, try system.twmrc */
+    if (!status) {
+        status = input_data_from_file(&data, DATADIR "/X11/twm/system.twmrc");
+    }
+
+    /* Otherwise, use built-in defaults */
+    if (!status) {
+        status = input_data_from_defaults(&data);
+    }
+
+    if (filename && (filename != data.filename)) {
+        twmWarning("unable to open twmrc file %s, using %s instead",
+                   filename, data.filename);
+    }
+
+    status = doparse(&data);
 
     if (data.free_buffer) {
         free(data.buffer);
