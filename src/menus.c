@@ -2860,6 +2860,7 @@ static void
 send_clientmessage(Window w, Atom a, Time timestamp)
 {
     XClientMessageEvent ev;
+    memset(&ev, '\0', sizeof(ev));
 
     ev.type = ClientMessage;
     ev.window = w;
