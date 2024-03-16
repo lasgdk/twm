@@ -77,6 +77,7 @@ extern void LocateStandardColormaps(void);
 extern void GetColor(int kind, Pixel *what, const char *name);
 extern void GetColorValue(int kind, XColor *what, const char *name);
 extern void GetFont(MyFont *font);
+extern void DestroyFont(MyFont *font);
 extern int MyFont_TextWidth(MyFont *font, const char *string, int len);
 extern void MyFont_DrawImageString(Display *dpy, Drawable d, MyFont *font,
                                    GC gc, int x, int y, const char *string,
