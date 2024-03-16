@@ -38,6 +38,7 @@ extern int GetWindowConfig(TwmWindow *theWindow, short *x, short *y,
                            Bool *width_ever_changed_by_user,
                            Bool *height_ever_changed_by_user);
 extern void ReadWinConfigFile(char *filename);
+extern void DestroySession(void);
 
 extern SmcConn smcConn;
 
