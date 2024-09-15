@@ -164,7 +164,7 @@ static const char *atom_names[11] = {
     "WM_WINDOW_ROLE"
 };
 
-static void
+static _X_NORETURN void
 usage(void)
 {
     fprintf(stderr, "usage:  %s [-display dpy] [-f file] [-s] [-q] [-v] [-V]"

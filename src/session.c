@@ -774,7 +774,7 @@ SaveYourselfPhase2CB(SmcConn smcConn2, SmPointer clientData _X_UNUSED)
     props[3] = (SmProp *) calloc(1, sizeof(SmProp));
     props[3]->name = strdup(SmRestartCommand);
     props[3]->type = strdup(SmLISTofARRAY8);
-    props[3]->vals = (SmPropValue *) calloc(Argc + 4, sizeof(SmPropValue));
+    props[3]->vals = (SmPropValue *) calloc((size_t)(Argc + 4), sizeof(SmPropValue));
 
     if (!props[3]->vals) {
         success = False;
@@ -846,7 +846,7 @@ SaveYourselfCB(SmcConn smcConn2,
         sent_save_done = 0;
 }
 
-static void
+static _X_NORETURN void
 DieCB(SmcConn smcConn2, SmPointer clientData _X_UNUSED)
 {
     SmcCloseConnection(smcConn2, 0, NULL);
