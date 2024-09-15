@@ -816,7 +816,8 @@ CreateFonts(void)
 static void
 DestroyFonts(void)
 {
-    for (int i = 0; i < NumScreens; ++i) {
+    int i;
+    for (i = 0; i < NumScreens; ++i) {
         ScreenInfo *scr = ScreenList[i];
 
         if (!scr) {
