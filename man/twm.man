@@ -1530,7 +1530,6 @@ during \fBf.exec\fP so that programs come up on the proper screen.
 This variable is used as the prefix for files that begin with a tilde and
 for locating the \fItwm\fP startup file.
 .SH "SEE ALSO"
-.PP
 \fBX\fP(__miscmansuffix__),
 \fBXserver\fP(__appmansuffix__),
 \fBxdm\fP(__appmansuffix__),
