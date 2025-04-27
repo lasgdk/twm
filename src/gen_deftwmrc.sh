@@ -1,7 +1,7 @@
 #!/bin/sh
 
 rm -f ${1}
-echo '/* ' >>${1}
+echo '/*' >>${1}
 echo ' * This file is generated automatically from the default' >>${1}
 echo ' * twm bindings file system.twmrc by the twm Makefile.' >>${1}
 echo ' */' >>${1}

@@ -214,7 +214,7 @@ read_counted_string(FILE *file, char **stringp)
     if (read_byte(file, &len) == 0)
         return 0;
     if (len == 0) {
-        data = 0;
+        data = NULL;
     }
     else {
         data = (char *) malloc((unsigned) len + 1);

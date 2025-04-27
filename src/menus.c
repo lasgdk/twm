@@ -2334,7 +2334,7 @@ Execute(const char *s)
         char *update = (char *) malloc(need);
 
         if (update != NULL) {
-            (void) snprintf(update, need, "%s%s", display_eqls, oldDisplay);
+            strcat(strcpy(update, display_eqls), oldDisplay);
             cache_env(main_display);
             putenv(update);
         }

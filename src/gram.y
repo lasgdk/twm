@@ -541,7 +541,7 @@ win_entries     : /* Empty */
                 ;
 
 win_entry       : string                { if (Scr->FirstTime)
-                                            AddToList(list, $1, 0);
+                                            AddToList(list, $1, NULL);
                                         }
                 ;
 

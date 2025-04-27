@@ -58,7 +58,7 @@ splitEntry(IconEntry *ie, int grav1, int grav2, int w, int h)
             splitEntry(ie, grav2, grav1, w, ie->h);
         if (h != ie->h) {
             entry = (IconEntry *) malloc(sizeof(IconEntry));
-            entry->twm_win = 0;
+            entry->twm_win = NULL;
             entry->used = 0;
             entry->next = ie->next;
             ie->next = entry;
@@ -80,7 +80,7 @@ splitEntry(IconEntry *ie, int grav1, int grav2, int w, int h)
             splitEntry(ie, grav2, grav1, ie->w, h);
         if (w != ie->w) {
             entry = (IconEntry *) malloc(sizeof(IconEntry));
-            entry->twm_win = 0;
+            entry->twm_win = NULL;
             entry->used = 0;
             entry->next = ie->next;
             ie->next = entry;
@@ -112,7 +112,7 @@ PlaceIcon(TwmWindow *tmp_win, int def_x, int def_y, int *final_x, int *final_y)
     IconEntry *ie;
     int w = 0, h = 0;
 
-    ie = 0;
+    ie = NULL;
     for (ir = Scr->FirstRegion; ir; ir = ir->next) {
         w = roundUp(iconWidth(tmp_win), ir->stepx);
         h = roundUp(iconHeight(tmp_win), ir->stepy);
@@ -153,7 +153,7 @@ FindIconEntry(TwmWindow *tmp_win, IconRegion **irp)
                 return ie;
             }
     }
-    return 0;
+    return NULL;
 }
 
 void
@@ -208,7 +208,7 @@ prevIconEntry(IconEntry *ie, IconRegion *ir)
     IconEntry *ip;
 
     if (ie == ir->entries)
-        return 0;
+        return NULL;
     for (ip = ir->entries; ip->next != ie; ip = ip->next);
     return ip;
 }
@@ -240,7 +240,7 @@ IconDown(TwmWindow *tmp_win)
 
     ie = FindIconEntry(tmp_win, &ir);
     if (ie) {
-        ie->twm_win = 0;
+        ie->twm_win = NULL;
         ie->used = 0;
         ip = prevIconEntry(ie, ir);
         in = ie->next;
@@ -303,12 +303,12 @@ AddIconRegion(char *geom, int grav1, int grav2, int stepx, int stepy)
     if (mask & YNegative)
         ir->y += Scr->MyDisplayHeight - ir->h;
     ir->entries = (IconEntry *) malloc(sizeof(IconEntry));
-    ir->entries->next = 0;
+    ir->entries->next = NULL;
     ir->entries->x = ir->x;
     ir->entries->y = ir->y;
     ir->entries->w = ir->w;
     ir->entries->h = ir->h;
-    ir->entries->twm_win = 0;
+    ir->entries->twm_win = NULL;
     ir->entries->used = 0;
 }
 
