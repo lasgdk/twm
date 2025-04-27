@@ -25,7 +25,7 @@ in this Software without prior written authorization from The Open Group.
 
 /**********************************************************************
  *
- * Icon releated definitions
+ * Icon related definitions
  *
  * 10-Apr-89 Tom LaStrange        Initial Version.
  *

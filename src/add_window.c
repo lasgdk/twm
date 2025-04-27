@@ -1034,7 +1034,7 @@ GrabButtons(TwmWindow *tmp_win)
         for (j = 0; j < MOD_SIZE; j++) {
             if (Scr->Mouse[i][C_WINDOW][j].func != 0) {
                 /* twm used to do this grab on the application main window,
-                 * tmp_win->w . This was not ICCCM complient and was changed.
+                 * tmp_win->w . This was not ICCCM compliant and was changed.
                  */
                 XGrabButton(dpy, (unsigned) i, (unsigned) j, tmp_win->frame,
                             True, ButtonPressMask | ButtonReleaseMask,
