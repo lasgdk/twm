@@ -5,7 +5,7 @@ project(
         'warning_level=3',
         'werror=true',
     ],
-    version: '1.0.12',
+    version: '1.0.13',
 )
 
 add_project_arguments(
