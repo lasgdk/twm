@@ -1275,8 +1275,23 @@ variable.
 This function warps the pointer to the next column in the current icon
 manager, wrapping to the beginning of the next row if necessary.
 .IP "\fBf.fullzoom\fP" 8
-This function resizes the selected window to the full size of the display or
-else restores the original size if the window was already zoomed.
+This function resizes the selected window to the full size of the display,
+or restores the original size if the window was already zoomed.
+.IP
+In some cases \fBf.fullzoom\fP may maximize to
+full size of display after a single mouse click,
+but require two mouse clicks instead of a single mouse click
+to restore the original window size.
+When single mouse clicks are desired to both maximize and restore,
+an alternative is to define a function
+.RS 5
+.Ex 0
+Function "FullZoom" { f.fullzoom f.winrefresh }
+.Ee
+.RE
+.IP
+and invoke that by using \fBf.function "FullZoom"\fP instead of
+invoking \fBf.fullzoom\fP.
 .IP "\fBf.function\fP \fIstring\fP" 8
 This function executes the user-defined function whose name is specified
 by the argument \fIstring\fP.
