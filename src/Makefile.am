@@ -43,6 +43,7 @@ twm_SOURCES =		\
 	events.h	\
 	gc.c		\
 	gc.h		\
+	gen_deftwmrc.sh \
 	iconmgr.c	\
 	iconmgr.h	\
 	icons.c		\
@@ -68,6 +69,6 @@ twm_SOURCES =		\
 BUILT_SOURCES = gram.h deftwmrc.c
 
 deftwmrc.c:  system.twmrc
-	$(srcdir)/gen_deftwmrc.sh $@ $<
+	sh $(srcdir)/gen_deftwmrc.sh $@ $<
 
 EXTRA_DIST = siconify.bm
